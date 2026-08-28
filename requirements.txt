@@ -1,0 +1,30 @@
+# Direct dependencies, pinned to the versions the published models were trained
+# and evaluated with. Install with:
+#
+#     pip install -r requirements.txt
+#
+# torch is pinned without the CUDA suffix so the file stays portable; install the
+# build that matches your CUDA version from https://pytorch.org if you need GPU
+# support. The published runs used torch 2.5.1 with CUDA 12.1.
+
+torch==2.5.1
+
+
+numpy==1.26.4
+
+pandas==3.0.3
+h5py==3.16.0
+tables==3.10.2          # required by pandas.read_hdf for metadata/event_metadata
+scipy==1.17.1
+scikit-learn==1.8.0
+tqdm==4.67.3
+tensorboard==2.20.0
+
+# Plotting and evaluation metrics
+matplotlib==3.10.9
+seaborn==0.13.2
+geopy==2.4.1
+
+# Optional. Only paper_scenario_iquique.py uses it, for the map background of
+# the warning-surface figure; the script falls back to plain axes without it.
+# cartopy==0.25.0

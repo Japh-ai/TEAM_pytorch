@@ -1,0 +1,25 @@
+# Station blacklist for the Chile dataset.
+#
+# One station code per line. Lines starting with '#' are comments.
+# Referenced from configs/chile_pga.json as generator_params.station_blacklist.
+#
+# C.CCSP is excluded because its largest records are instrument transients
+# rather than ground motion. Three records of 1.8-2.2 g from M4.4-4.9 events,
+# recorded within three weeks of each other, sit on a station whose median
+# record is 0.0015 g and whose next-highest is 0.0136 g, a 150-fold jump.
+#
+# The waveform shape identifies them as artefacts:
+#
+#            peak/RMS   samples above 50% of peak   E channel   N channel
+#   1          35.7                 3                0.008 g     2.229 g
+#   2          29.2                 4                0.010 g     2.087 g
+#   3          51.8                 1                0.009 g     1.826 g
+#
+# For comparison, genuine strong-motion records in this dataset hold 60-80
+# samples above half peak, stay above 10% of peak for 7-8 s, and distribute
+# energy across both horizontals. These transients last 0.03-0.07 s and put
+# essentially all of their amplitude on a single component.
+#
+# Excluding the station removes 94 station-event records, and with them the
+# 94 single-station events in which it was the only recorder.
+C.CCSP

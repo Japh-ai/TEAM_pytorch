@@ -1,0 +1,43 @@
+# Datasets are not distributed with the code. See README.md for where to get them.
+# The empty data/ directory is kept so the default paths resolve.
+data/*
+!data/.gitkeep
+*.hdf5
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+
+# Training and evaluation outputs. One example run is kept: experiments/chile_pga
+# with the checkpoint that evaluate_strict.py loads, plus the metrics and figures.
+# The other checkpoints and the tensorboard logs are not tracked; the tfevents
+# file alone is 190 MB, above GitHub's 100 MB per-file limit.
+/logs/
+weights*/
+*.pth
+*.pkl
+/experiments/*
+!/experiments/chile_pga/
+/experiments/chile_pga/*
+!/experiments/chile_pga/config.json
+!/experiments/chile_pga/losses.txt
+!/experiments/chile_pga/hist.pkl
+!/experiments/chile_pga/training_scalars.npz
+!/experiments/chile_pga/event-54.pth
+!/experiments/chile_pga/evaluation/
+/experiments/chile_pga/evaluation/*
+!/experiments/chile_pga/evaluation/test/
+/experiments/chile_pga/evaluation/test/*
+!/experiments/chile_pga/evaluation/test/metrics/
+
+# Local cluster scripts, not part of the release
+job_cluster.sh
+internal/

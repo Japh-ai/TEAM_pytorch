@@ -1,0 +1,2409 @@
+
+============================================================
+INITIAL DATA LOADED (before any transformations)
+============================================================
+Test run limit: None
+
+
+  Train events: 42534
+  Dev events: 7087
+  Train magnitudes - mean: 3.2229, std: 0.6626, min: 1.1000, max: 7.7000
+  Dev magnitudes - mean: 3.2504, std: 0.6713, min: 1.0000, max: 8.2000
+  First 5 train mags: [5.1, 4.3, 3.5, 3.1, 4.7]
+  Last 5 train mags: [2.9, 2.6, 2.5, 2.9, 2.9]
+
+============================================================
+DIAGNOSTIC REPORT
+============================================================
+Device: cuda
+Single station model parameters: 1250793
+Full model parameters: 13477353
+Weight sharing (same object): True
+
+Model layer summary:
+  waveform_model.conv2d_pipeline.layers.0.weight: shape=[8, 1, 5, 1], numel=40
+  waveform_model.conv2d_pipeline.layers.0.bias: shape=[8], numel=8
+  waveform_model.conv2d_pipeline.layers.1.weight: shape=[32, 8, 16, 3], numel=12288
+  waveform_model.conv2d_pipeline.layers.1.bias: shape=[32], numel=32
+  waveform_model.conv1d_pipeline.layers.0.weight: shape=[64, 32, 16], numel=32768
+  waveform_model.conv1d_pipeline.layers.0.bias: shape=[64], numel=64
+  waveform_model.conv1d_pipeline.layers.1.weight: shape=[128, 64, 16], numel=131072
+  waveform_model.conv1d_pipeline.layers.1.bias: shape=[128], numel=128
+  waveform_model.conv1d_pipeline.layers.2.weight: shape=[32, 128, 8], numel=32768
+  waveform_model.conv1d_pipeline.layers.2.bias: shape=[32], numel=32
+  waveform_model.conv1d_pipeline.layers.3.weight: shape=[32, 32, 8], numel=8192
+  waveform_model.conv1d_pipeline.layers.3.bias: shape=[32], numel=32
+  waveform_model.conv1d_pipeline.layers.4.weight: shape=[16, 32, 4], numel=2048
+  waveform_model.conv1d_pipeline.layers.4.bias: shape=[16], numel=16
+  waveform_model.mlp.network.0.weight: shape=[500, 865], numel=432500
+  waveform_model.mlp.network.0.bias: shape=[500], numel=500
+  waveform_model.mlp.network.2.weight: shape=[500, 500], numel=250000
+  waveform_model.mlp.network.2.bias: shape=[500], numel=500
+  waveform_model.mlp.network.4.weight: shape=[500, 500], numel=250000
+  waveform_model.mlp.network.4.bias: shape=[500], numel=500
+  mlp_mag_single_station.network.0.weight: shape=[150, 500], numel=75000
+  mlp_mag_single_station.network.0.bias: shape=[150], numel=150
+  mlp_mag_single_station.network.2.weight: shape=[100, 150], numel=15000
+  mlp_mag_single_station.network.2.bias: shape=[100], numel=100
+  mlp_mag_single_station.network.4.weight: shape=[50, 100], numel=5000
+  mlp_mag_single_station.network.4.bias: shape=[50], numel=50
+  mlp_mag_single_station.network.6.weight: shape=[30, 50], numel=1500
+  mlp_mag_single_station.network.6.bias: shape=[30], numel=30
+  mlp_mag_single_station.network.8.weight: shape=[10, 30], numel=300
+  mlp_mag_single_station.network.8.bias: shape=[10], numel=10
+  output_model_single_station.alpha_layer.weight: shape=[5, 10], numel=50
+  output_model_single_station.alpha_layer.bias: shape=[5], numel=5
+  output_model_single_station.mu_layer.weight: shape=[5, 10], numel=50
+  output_model_single_station.mu_layer.bias: shape=[5], numel=5
+  output_model_single_station.sigma_layer.weight: shape=[5, 10], numel=50
+  output_model_single_station.sigma_layer.bias: shape=[5], numel=5
+
+============================================================
+SINGLE STATION DATA - After concatenation, before filtering
+============================================================
+Train samples: 303255
+Dev samples: 51087
+Train shape: (303255, 3000, 3)
+Dev shape: (51087, 3000, 3)
+
+Filtering applied:
+  filter_single_station_by_pick: True
+  Train samples kept: 293313 / 303255 (96.72%)
+  Dev samples kept: 49381 / 51087 (96.66%)
+
+============================================================
+Dataset Information - TRAIN
+============================================================
+Total samples: 293313
+Data shape: (293313, 3000, 3)
+
+Target Statistics (y):
+  Mean: 3.200423
+  Std: 0.638388
+  Min: 1.100000
+  Max: 7.700000
+  Median: 3.000000
+  25th percentile: 2.700000
+  75th percentile: 3.500000
+
+Input Statistics (X):
+  Mean: 0.000000
+  Std: 0.003450
+  Min: -5.561254
+  Max: 4.691597
+
+First 5 target samples: [5.1, 5.1, 5.1, 5.1, 5.1]
+Last 5 target samples: [2.9, 2.9, 2.9, 2.9, 2.9]
+
+
+============================================================
+Dataset Information - DEV
+============================================================
+Total samples: 49381
+Data shape: (49381, 3000, 3)
+
+Target Statistics (y):
+  Mean: 3.225591
+  Std: 0.638232
+  Min: 1.000000
+  Max: 8.200000
+  Median: 3.100000
+  25th percentile: 2.800000
+  75th percentile: 3.600000
+
+Input Statistics (X):
+  Mean: 0.000001
+  Std: 0.003019
+  Min: -2.602962
+  Max: 2.516022
+
+First 5 target samples: [3.9, 3.9, 3.9, 3.9, 3.9]
+Last 5 target samples: [2.6, 2.6, 2.6, 2.6, 2.6]
+
+
+============================================================
+DATA & GENERATOR DIAGNOSTICS
+============================================================
+Cutout range: (np.int64(400), np.int64(3000))
+Sliding window: False
+Batch size: 1024
+Train batches per epoch: 286
+Val batches per epoch: 144
+Train oversample: 1 (default)
+Val oversample: 3
+Label smoothing (train): True
+Label smoothing (val): False
+
+First training sample stats:
+  shape: (3000, 3)
+  dtype: float32
+  min: -0.017651, max: 0.018784
+  mean: -0.000001, std: 0.001963
+  non-zero count: 9000/9000
+First 5 y_train values: [5.099999904632568, 5.099999904632568, 5.099999904632568, 5.099999904632568, 5.099999904632568]
+First 5 y_dev values: [3.9000000953674316, 3.9000000953674316, 3.9000000953674316, 3.9000000953674316, 3.9000000953674316]
+
+============================================================
+Training Single Station Model
+Optimizer: adamw(lr=0.0007, eps=1e-07, weight_decay=0.01)
+Clipnorm: 1.0
+LR scheduler: ReduceLROnPlateau(patience=4, factor=0.3, threshold=0)
+Epochs: 50
+============================================================
+CHECKPOINT: Before Single-Station Training Loop | Hash=13825332 Next=0.85655429
+
+============================================================
+FIRST BATCH DIAGNOSTICS (before any training)
+============================================================
+Train batch cutout: 1498
+Val batch cutout: 1744
+
+Train batch input (X):
+  shape: torch.Size([1024, 3000, 3])
+  min: -0.350999, max: 0.359956
+  mean: -0.000000, std: 0.001409
+  zeros fraction: 0.5007
+
+Train batch target (y):
+  shape: torch.Size([1024, 1, 1])
+  first 10 values: [4.19541597366333, 2.5999999046325684, 3.5, 2.9000000953674316, 2.5, 3.5, 2.4000000953674316, 4.378979206085205, 2.5999999046325684, 4.0]
+  min: 2.0000, max: 6.2765
+
+Model output:
+  shape: torch.Size([1024, 5, 3])
+  alpha (first sample): [0.20000484585762024, 0.20003384351730347, 0.20003241300582886, 0.19990049302577972, 0.2000284641981125]
+  mu (first sample): [3.5000131130218506, 3.5000967979431152, 3.500063419342041, 3.4999568462371826, 3.4997615814208984]
+  sigma (first sample): [0.9740887880325317, 0.9741536378860474, 0.9741989374160767, 0.9742882251739502, 0.9743766188621521]
+
+Initial losses:
+  Train batch loss: 0.409667
+  Val batch loss: 0.415009
+
+--- Epoch 1 per-batch train losses ---
+
+--- Epoch 1, Batch 0 gradient diagnostics ---
+  Loss: 0.417619
+  Cutout: 2662
+  grad_norm waveform_model.conv2d_pipeline.layers.0.weight: 0.000019
+  grad_norm waveform_model.conv2d_pipeline.layers.0.bias: 0.000060
+  grad_norm waveform_model.conv2d_pipeline.layers.1.weight: 0.000168
+  grad_norm waveform_model.conv2d_pipeline.layers.1.bias: 0.000227
+  grad_norm waveform_model.conv1d_pipeline.layers.0.weight: 0.000185
+  grad_norm waveform_model.conv1d_pipeline.layers.0.bias: 0.000335
+  grad_norm waveform_model.conv1d_pipeline.layers.1.weight: 0.000376
+  grad_norm waveform_model.conv1d_pipeline.layers.1.bias: 0.000574
+  grad_norm waveform_model.conv1d_pipeline.layers.2.weight: 0.000273
+  grad_norm waveform_model.conv1d_pipeline.layers.2.bias: 0.000691
+  grad_norm waveform_model.conv1d_pipeline.layers.3.weight: 0.000200
+  grad_norm waveform_model.conv1d_pipeline.layers.3.bias: 0.001150
+  grad_norm waveform_model.conv1d_pipeline.layers.4.weight: 0.000164
+  grad_norm waveform_model.conv1d_pipeline.layers.4.bias: 0.001826
+  grad_norm waveform_model.mlp.network.0.weight: 0.000659
+  grad_norm waveform_model.mlp.network.0.bias: 0.003120
+  grad_norm waveform_model.mlp.network.2.weight: 0.000556
+  grad_norm waveform_model.mlp.network.2.bias: 0.004676
+  grad_norm waveform_model.mlp.network.4.weight: 0.000643
+  grad_norm waveform_model.mlp.network.4.bias: 0.006992
+  grad_norm mlp_mag_single_station.network.0.weight: 0.000513
+  grad_norm mlp_mag_single_station.network.0.bias: 0.008228
+  grad_norm mlp_mag_single_station.network.2.weight: 0.000340
+  grad_norm mlp_mag_single_station.network.2.bias: 0.010653
+  grad_norm mlp_mag_single_station.network.4.weight: 0.000360
+  grad_norm mlp_mag_single_station.network.4.bias: 0.015009
+  grad_norm mlp_mag_single_station.network.6.weight: 0.000302
+  grad_norm mlp_mag_single_station.network.6.bias: 0.026676
+  grad_norm mlp_mag_single_station.network.8.weight: 0.000262
+  grad_norm mlp_mag_single_station.network.8.bias: 0.039447
+  grad_norm output_model_single_station.alpha_layer.weight: 0.000000
+  grad_norm output_model_single_station.alpha_layer.bias: 0.000015
+  grad_norm output_model_single_station.mu_layer.weight: 0.000213
+  grad_norm output_model_single_station.mu_layer.bias: 0.106339
+  grad_norm output_model_single_station.sigma_layer.weight: 0.000038
+  grad_norm output_model_single_station.sigma_layer.bias: 0.020799
+  Total gradient norm (before clip): 0.120429
+  Params clipped: 0
+  batch 0: loss=0.417619 cutout=2662
+
+--- Epoch 1, Batch 1 gradient diagnostics ---
+  Loss: 0.417254
+  Cutout: 553
+  Total gradient norm (before clip): 0.149871
+  Params clipped: 0
+  batch 1: loss=0.417254 cutout=553
+
+--- Epoch 1, Batch 2 gradient diagnostics ---
+  Loss: 0.422787
+  Cutout: 2178
+  Total gradient norm (before clip): 0.136959
+  Params clipped: 0
+  batch 2: loss=0.422787 cutout=2178
+  batch 3: loss=0.418318 cutout=2021
+  batch 4: loss=0.415844 cutout=1434
+  batch 5: loss=0.412095 cutout=2298
+  batch 6: loss=0.422699 cutout=451
+  batch 7: loss=0.414377 cutout=795
+  batch 8: loss=0.422787 cutout=1389
+  batch 9: loss=0.418040 cutout=1032
+  batch 10: loss=0.406953 cutout=1024
+  batch 11: loss=0.405804 cutout=1393
+  batch 12: loss=0.405216 cutout=1056
+  batch 13: loss=0.398689 cutout=1788
+  batch 14: loss=0.399242 cutout=2397
+  batch 15: loss=0.403398 cutout=2345
+  batch 16: loss=0.406137 cutout=2167
+  batch 17: loss=0.402942 cutout=1224
+  batch 18: loss=0.411758 cutout=2021
+  batch 19: loss=0.407498 cutout=1707
+  batch 20: loss=0.398974 cutout=2692
+  batch 21: loss=0.401427 cutout=1662
+  batch 22: loss=0.394358 cutout=2316
+  batch 23: loss=0.402414 cutout=1938
+  batch 24: loss=0.399949 cutout=613
+  batch 25: loss=0.404878 cutout=2573
+  batch 26: loss=0.396103 cutout=550
+  batch 27: loss=0.396893 cutout=1139
+  batch 28: loss=0.393672 cutout=1557
+  batch 29: loss=0.385020 cutout=882
+  batch 30: loss=0.398362 cutout=2699
+  batch 31: loss=0.394838 cutout=2364
+  batch 32: loss=0.387827 cutout=2356
+  batch 33: loss=0.387081 cutout=2356
+  batch 34: loss=0.399407 cutout=675
+  batch 35: loss=0.393379 cutout=2550
+  batch 36: loss=0.398946 cutout=1180
+  batch 37: loss=0.389534 cutout=1917
+  batch 38: loss=0.387234 cutout=1347
+  batch 39: loss=0.390612 cutout=2633
+  batch 40: loss=0.397622 cutout=1224
+  batch 41: loss=0.399379 cutout=547
+  batch 42: loss=0.388250 cutout=2143
+  batch 43: loss=0.385568 cutout=2680
+  batch 44: loss=0.390122 cutout=2567
+  batch 45: loss=0.398802 cutout=2617
+  batch 46: loss=0.387612 cutout=708
+  batch 47: loss=0.388541 cutout=569
+  batch 48: loss=0.382961 cutout=508
+  batch 49: loss=0.387071 cutout=1411
+  batch 50: loss=0.391889 cutout=860
+  batch 51: loss=0.386421 cutout=1752
+  batch 52: loss=0.394550 cutout=1620
+  batch 53: loss=0.395516 cutout=1073
+  batch 54: loss=0.381702 cutout=1849
+  batch 55: loss=0.386447 cutout=517
+  batch 56: loss=0.377942 cutout=2160
+  batch 57: loss=0.378525 cutout=1068
+  batch 58: loss=0.377378 cutout=819
+  batch 59: loss=0.394646 cutout=521
+  batch 60: loss=0.407207 cutout=1261
+  batch 61: loss=0.378324 cutout=1707
+  batch 62: loss=0.394950 cutout=962
+  batch 63: loss=0.395920 cutout=786
+  batch 64: loss=0.396102 cutout=1377
+  batch 65: loss=0.401305 cutout=1380
+  batch 66: loss=0.399413 cutout=589
+  batch 67: loss=0.399290 cutout=2170
+  batch 68: loss=0.386844 cutout=2636
+  batch 69: loss=0.389567 cutout=2044
+  batch 70: loss=0.388117 cutout=2319
+  batch 71: loss=0.407028 cutout=960
+  batch 72: loss=0.392170 cutout=2588
+  batch 73: loss=0.387677 cutout=802
+  batch 74: loss=0.392469 cutout=430
+  batch 75: loss=0.382190 cutout=933
+  batch 76: loss=0.384507 cutout=1850
+  batch 77: loss=0.390621 cutout=456
+  batch 78: loss=0.389789 cutout=1943
+  batch 79: loss=0.389008 cutout=446
+  batch 80: loss=0.365709 cutout=694
+  batch 81: loss=0.360679 cutout=742
+  batch 82: loss=0.372220 cutout=2578
+  batch 83: loss=0.372532 cutout=401
+  batch 84: loss=0.368174 cutout=1898
+  batch 85: loss=0.377908 cutout=1490
+  batch 86: loss=0.389033 cutout=1204
+  batch 87: loss=0.385052 cutout=1996
+  batch 88: loss=0.371876 cutout=914
+  batch 89: loss=0.356694 cutout=2721
+  batch 90: loss=0.349456 cutout=2080
+  batch 91: loss=0.375247 cutout=2186
+  batch 92: loss=0.361662 cutout=690
+  batch 93: loss=0.364863 cutout=2060
+  batch 94: loss=0.361502 cutout=863
+  batch 95: loss=0.370057 cutout=1645
+  batch 96: loss=0.364304 cutout=1039
+  batch 97: loss=0.361356 cutout=1272
+  batch 98: loss=0.380440 cutout=485
+  batch 99: loss=0.355404 cutout=2413
+  batch 100: loss=0.350819 cutout=2538
+  batch 101: loss=0.344987 cutout=2106
+  batch 102: loss=0.354794 cutout=811
+  batch 103: loss=0.364812 cutout=1240
+  batch 104: loss=0.383433 cutout=879
+  batch 105: loss=0.338474 cutout=2993
+  batch 106: loss=0.354748 cutout=2904
+  batch 107: loss=0.355129 cutout=1641
+  batch 108: loss=0.355178 cutout=2547
+  batch 109: loss=0.391131 cutout=638
+  batch 110: loss=0.381557 cutout=1758
+  batch 111: loss=0.367451 cutout=2330
+  batch 112: loss=0.374551 cutout=1627
+  batch 113: loss=0.354029 cutout=1284
+  batch 114: loss=0.416612 cutout=1665
+  batch 115: loss=0.376363 cutout=552
+  batch 116: loss=0.359031 cutout=2230
+  batch 117: loss=0.384271 cutout=564
+  batch 118: loss=0.367425 cutout=2663
+  batch 119: loss=0.381546 cutout=1087
+  batch 120: loss=0.368541 cutout=1389
+  batch 121: loss=0.368159 cutout=2813
+  batch 122: loss=0.362868 cutout=494
+  batch 123: loss=0.357211 cutout=2409
+  batch 124: loss=0.340204 cutout=2939
+  batch 125: loss=0.355826 cutout=1255
+  batch 126: loss=0.347099 cutout=2885
+  batch 127: loss=0.370106 cutout=1106
+  batch 128: loss=0.346836 cutout=934
+  batch 129: loss=0.356972 cutout=659
+  batch 130: loss=0.367341 cutout=1865
+  batch 131: loss=0.359820 cutout=923
+  batch 132: loss=0.344403 cutout=2675
+  batch 133: loss=0.351089 cutout=541
+  batch 134: loss=0.353635 cutout=2296
+  batch 135: loss=0.360571 cutout=2357
+  batch 136: loss=0.341434 cutout=2429
+  batch 137: loss=0.357333 cutout=418
+  batch 138: loss=0.352043 cutout=2772
+  batch 139: loss=0.342014 cutout=1597
+  batch 140: loss=0.347459 cutout=1608
+  batch 141: loss=0.339474 cutout=2480
+  batch 142: loss=0.363648 cutout=767
+  batch 143: loss=0.345118 cutout=2492
+  batch 144: loss=0.345986 cutout=1906
+  batch 145: loss=0.340644 cutout=1370
+  batch 146: loss=0.337662 cutout=2688
+  batch 147: loss=0.336482 cutout=2675
+  batch 148: loss=0.341230 cutout=2352
+  batch 149: loss=0.343021 cutout=2301
+  batch 150: loss=0.362222 cutout=1498
+  batch 151: loss=0.342573 cutout=1780
+  batch 152: loss=0.338430 cutout=1398
+  batch 153: loss=0.341483 cutout=1355
+  batch 154: loss=0.335345 cutout=2744
+  batch 155: loss=0.433172 cutout=591
+  batch 156: loss=0.319531 cutout=1681
+  batch 157: loss=0.348055 cutout=2061
+  batch 158: loss=0.337998 cutout=1779
+  batch 159: loss=0.347248 cutout=1225
+  batch 160: loss=0.355323 cutout=2319
+  batch 161: loss=0.356145 cutout=476
+  batch 162: loss=0.369920 cutout=801
+  batch 163: loss=0.334010 cutout=2453
+  batch 164: loss=0.358546 cutout=1060
+  batch 165: loss=0.339187 cutout=1797
+  batch 166: loss=0.360471 cutout=954
+  batch 167: loss=0.355315 cutout=1241
+  batch 168: loss=0.330720 cutout=1897
+  batch 169: loss=0.355597 cutout=1071
+  batch 170: loss=0.357279 cutout=861
+  batch 171: loss=0.334966 cutout=1275
+  batch 172: loss=0.327691 cutout=2009
+  batch 173: loss=0.347288 cutout=2236
+  batch 174: loss=0.333770 cutout=2737
+  batch 175: loss=0.386076 cutout=1142
+  batch 176: loss=0.319711 cutout=2482
+  batch 177: loss=0.326441 cutout=2448
+  batch 178: loss=0.357145 cutout=879
+  batch 179: loss=0.342799 cutout=2003
+  batch 180: loss=0.334903 cutout=1779
+  batch 181: loss=0.327598 cutout=2531
+  batch 182: loss=0.315306 cutout=2582
+  batch 183: loss=0.342774 cutout=2480
+  batch 184: loss=0.312936 cutout=2942
+  batch 185: loss=0.353238 cutout=1275
+  batch 186: loss=0.343077 cutout=2385
+  batch 187: loss=0.374545 cutout=534
+  batch 188: loss=0.346907 cutout=1337
+  batch 189: loss=0.336676 cutout=2733
+  batch 190: loss=0.331424 cutout=2620
+  batch 191: loss=0.347295 cutout=1567
+  batch 192: loss=0.316488 cutout=2689
+  batch 193: loss=0.310558 cutout=2517
+  batch 194: loss=0.314642 cutout=2381
+  batch 195: loss=0.352411 cutout=1218
+  batch 196: loss=0.317307 cutout=2400
+  batch 197: loss=0.347259 cutout=1451
+  batch 198: loss=0.338423 cutout=1850
+  batch 199: loss=0.328514 cutout=2387
+  batch 200: loss=0.308113 cutout=2660
+  batch 201: loss=0.319910 cutout=2977
+  batch 202: loss=0.341490 cutout=2082
+  batch 203: loss=0.357792 cutout=946
+  batch 204: loss=0.337589 cutout=1669
+  batch 205: loss=0.360850 cutout=1204
+  batch 206: loss=0.335359 cutout=1503
+  batch 207: loss=0.322974 cutout=1656
+  batch 208: loss=0.327086 cutout=2189
+  batch 209: loss=0.305809 cutout=2927
+  batch 210: loss=0.326780 cutout=1865
+  batch 211: loss=0.331815 cutout=1879
+  batch 212: loss=0.329422 cutout=2668
+  batch 213: loss=0.331954 cutout=2636
+  batch 214: loss=0.304355 cutout=2551
+  batch 215: loss=0.320896 cutout=2257
+  batch 216: loss=0.366424 cutout=405
+  batch 217: loss=0.353821 cutout=765
+  batch 218: loss=0.339333 cutout=1814
+  batch 219: loss=0.324167 cutout=2186
+  batch 220: loss=0.324171 cutout=2536
+  batch 221: loss=0.331582 cutout=2756
+  batch 222: loss=0.326617 cutout=2349
+  batch 223: loss=0.321849 cutout=2369
+  batch 224: loss=0.318895 cutout=2140
+  batch 225: loss=0.361236 cutout=642
+  batch 226: loss=0.353130 cutout=610
+  batch 227: loss=0.358064 cutout=906
+  batch 228: loss=0.359356 cutout=1057
+  batch 229: loss=0.360471 cutout=432
+  batch 230: loss=0.350508 cutout=737
+  batch 231: loss=0.367529 cutout=491
+  batch 232: loss=0.324591 cutout=2201
+  batch 233: loss=0.317842 cutout=2760
+  batch 234: loss=0.335044 cutout=1795
+  batch 235: loss=0.334448 cutout=2888
+  batch 236: loss=0.380613 cutout=597
+  batch 237: loss=0.324019 cutout=2567
+  batch 238: loss=0.332977 cutout=2159
+  batch 239: loss=0.372353 cutout=471
+  batch 240: loss=0.336172 cutout=2386
+  batch 241: loss=0.364260 cutout=1015
+  batch 242: loss=0.319944 cutout=2659
+  batch 243: loss=0.348801 cutout=882
+  batch 244: loss=0.329926 cutout=2499
+  batch 245: loss=0.343486 cutout=657
+  batch 246: loss=0.347664 cutout=464
+  batch 247: loss=0.356368 cutout=852
+  batch 248: loss=0.354229 cutout=1339
+  batch 249: loss=0.330848 cutout=1942
+  batch 250: loss=0.320399 cutout=2003
+  batch 251: loss=0.311388 cutout=2077
+  batch 252: loss=0.321714 cutout=2109
+  batch 253: loss=0.334108 cutout=1646
+  batch 254: loss=0.320530 cutout=1509
+  batch 255: loss=0.342816 cutout=964
+  batch 256: loss=0.360080 cutout=662
+  batch 257: loss=0.325538 cutout=1992
+  batch 258: loss=0.364077 cutout=726
+  batch 259: loss=0.335497 cutout=841
+  batch 260: loss=0.319989 cutout=2649
+  batch 261: loss=0.340194 cutout=1023
+  batch 262: loss=0.341488 cutout=1440
+  batch 263: loss=0.306283 cutout=2308
+  batch 264: loss=0.353100 cutout=778
+  batch 265: loss=0.350766 cutout=842
+  batch 266: loss=0.290460 cutout=2780
+  batch 267: loss=0.345664 cutout=934
+  batch 268: loss=0.346448 cutout=674
+  batch 269: loss=0.344220 cutout=1078
+  batch 270: loss=0.293523 cutout=2986
+  batch 271: loss=0.319865 cutout=1845
+  batch 272: loss=0.325019 cutout=2907
+  batch 273: loss=0.306817 cutout=2718
+  batch 274: loss=0.300899 cutout=2835
+  batch 275: loss=0.348865 cutout=889
+  batch 276: loss=0.328864 cutout=1594
+  batch 277: loss=0.323201 cutout=1466
+  batch 278: loss=0.302517 cutout=2819
+  batch 279: loss=0.351416 cutout=1255
+  batch 280: loss=0.361295 cutout=846
+  batch 281: loss=0.300097 cutout=2451
+  batch 282: loss=0.314934 cutout=1703
+  batch 283: loss=0.301703 cutout=1741
+  batch 284: loss=0.327756 cutout=696
+  batch 285: loss=0.327547 cutout=1175
+
+--- Epoch 1 per-batch val losses ---
+  batch 0: loss=0.333073 cutout=1693
+  batch 1: loss=0.336968 cutout=1319
+  batch 2: loss=0.339978 cutout=1775
+  batch 3: loss=0.307156 cutout=2642
+  batch 4: loss=0.315530 cutout=2718
+  batch 5: loss=0.319580 cutout=2740
+  batch 6: loss=0.318908 cutout=2613
+  batch 7: loss=0.358582 cutout=487
+  batch 8: loss=0.358324 cutout=1001
+  batch 9: loss=0.314396 cutout=1739
+  batch 10: loss=0.319817 cutout=2084
+  batch 11: loss=0.313430 cutout=1798
+  batch 12: loss=0.314437 cutout=2598
+  batch 13: loss=0.333331 cutout=1123
+  batch 14: loss=0.360464 cutout=439
+  batch 15: loss=0.341153 cutout=759
+  batch 16: loss=0.351813 cutout=632
+  batch 17: loss=0.322510 cutout=1856
+  batch 18: loss=0.345731 cutout=1152
+  batch 19: loss=0.304446 cutout=2367
+  batch 20: loss=0.314054 cutout=1506
+  batch 21: loss=0.372738 cutout=609
+  batch 22: loss=0.311173 cutout=2854
+  batch 23: loss=0.322064 cutout=1595
+  batch 24: loss=0.311755 cutout=2430
+  batch 25: loss=0.318309 cutout=2969
+  batch 26: loss=0.344406 cutout=629
+  batch 27: loss=0.333436 cutout=2310
+  batch 28: loss=0.366288 cutout=463
+  batch 29: loss=0.310283 cutout=1693
+  batch 30: loss=0.310094 cutout=2436
+  batch 31: loss=0.340406 cutout=1031
+  batch 32: loss=0.342102 cutout=925
+  batch 33: loss=0.310152 cutout=2123
+  batch 34: loss=0.310372 cutout=2248
+  batch 35: loss=0.336507 cutout=1323
+  batch 36: loss=0.336925 cutout=2536
+  batch 37: loss=0.305577 cutout=2727
+  batch 38: loss=0.331458 cutout=1366
+  batch 39: loss=0.314255 cutout=2128
+  batch 40: loss=0.320711 cutout=2917
+  batch 41: loss=0.364126 cutout=560
+  batch 42: loss=0.318999 cutout=2589
+  batch 43: loss=0.305143 cutout=2396
+  batch 44: loss=0.336975 cutout=1482
+  batch 45: loss=0.335237 cutout=1237
+  batch 46: loss=0.309820 cutout=1768
+  batch 47: loss=0.304736 cutout=2364
+  batch 48: loss=0.300638 cutout=2115
+  batch 49: loss=0.314390 cutout=2669
+  batch 50: loss=0.363042 cutout=579
+  batch 51: loss=0.330895 cutout=1677
+  batch 52: loss=0.355624 cutout=447
+  batch 53: loss=0.323176 cutout=1833
+  batch 54: loss=0.320267 cutout=1733
+  batch 55: loss=0.320638 cutout=1903
+  batch 56: loss=0.365048 cutout=478
+  batch 57: loss=0.365332 cutout=917
+  batch 58: loss=0.323030 cutout=1988
+  batch 59: loss=0.326533 cutout=1680
+  batch 60: loss=0.327361 cutout=1303
+  batch 61: loss=0.308152 cutout=2146
+  batch 62: loss=0.312211 cutout=2539
+  batch 63: loss=0.312395 cutout=2732
+  batch 64: loss=0.323040 cutout=2152
+  batch 65: loss=0.315694 cutout=2297
+  batch 66: loss=0.326202 cutout=2569
+  batch 67: loss=0.315313 cutout=1491
+  batch 68: loss=0.312084 cutout=2369
+  batch 69: loss=0.357278 cutout=511
+  batch 70: loss=0.333259 cutout=669
+  batch 71: loss=0.342622 cutout=1038
+  batch 72: loss=0.349163 cutout=739
+  batch 73: loss=0.348794 cutout=470
+  batch 74: loss=0.341434 cutout=1128
+  batch 75: loss=0.323568 cutout=2669
+  batch 76: loss=0.345140 cutout=1214
+  batch 77: loss=0.319225 cutout=2823
+  batch 78: loss=0.340324 cutout=1896
+  batch 79: loss=0.357958 cutout=622
+  batch 80: loss=0.325320 cutout=2454
+  batch 81: loss=0.317521 cutout=2299
+  batch 82: loss=0.312452 cutout=2511
+  batch 83: loss=0.309157 cutout=2706
+  batch 84: loss=0.306769 cutout=2033
+  batch 85: loss=0.332319 cutout=2035
+  batch 86: loss=0.313717 cutout=1681
+  batch 87: loss=0.326387 cutout=1651
+  batch 88: loss=0.360110 cutout=935
+  batch 89: loss=0.316531 cutout=2861
+  batch 90: loss=0.318835 cutout=2564
+  batch 91: loss=0.329483 cutout=1414
+  batch 92: loss=0.322160 cutout=2083
+  batch 93: loss=0.326647 cutout=1545
+  batch 94: loss=0.339146 cutout=1999
+  batch 95: loss=0.323344 cutout=2980
+  batch 96: loss=0.303604 cutout=2767
+  batch 97: loss=0.345364 cutout=624
+  batch 98: loss=0.303487 cutout=2632
+  batch 99: loss=0.307981 cutout=2259
+  batch 100: loss=0.318532 cutout=2002
+  batch 101: loss=0.331758 cutout=1558
+  batch 102: loss=0.332669 cutout=1226
+  batch 103: loss=0.343945 cutout=1467
+  batch 104: loss=0.310615 cutout=2659
+  batch 105: loss=0.351669 cutout=594
+  batch 106: loss=0.315116 cutout=1563
+  batch 107: loss=0.314437 cutout=2020
+  batch 108: loss=0.356882 cutout=1202
+  batch 109: loss=0.323329 cutout=2047
+  batch 110: loss=0.371546 cutout=473
+  batch 111: loss=0.353164 cutout=651
+  batch 112: loss=0.317771 cutout=1149
+  batch 113: loss=0.319160 cutout=2357
+  batch 114: loss=0.312763 cutout=2609
+  batch 115: loss=0.331495 cutout=1433
+  batch 116: loss=0.360368 cutout=754
+  batch 117: loss=0.316181 cutout=2559
+  batch 118: loss=0.337635 cutout=1876
+  batch 119: loss=0.317394 cutout=2277
+  batch 120: loss=0.353798 cutout=650
+  batch 121: loss=0.326863 cutout=2592
+  batch 122: loss=0.340698 cutout=1089
+  batch 123: loss=0.338588 cutout=1111
+  batch 124: loss=0.344284 cutout=787
+  batch 125: loss=0.353914 cutout=603
+  batch 126: loss=0.345821 cutout=848
+  batch 127: loss=0.301723 cutout=1872
+  batch 128: loss=0.305323 cutout=2843
+  batch 129: loss=0.329806 cutout=2409
+  batch 130: loss=0.334842 cutout=1495
+  batch 131: loss=0.313601 cutout=1862
+  batch 132: loss=0.308875 cutout=2161
+  batch 133: loss=0.332043 cutout=1137
+  batch 134: loss=0.342287 cutout=727
+  batch 135: loss=0.321210 cutout=1632
+  batch 136: loss=0.330354 cutout=1316
+  batch 137: loss=0.331441 cutout=1738
+  batch 138: loss=0.333602 cutout=1441
+  batch 139: loss=0.354218 cutout=620
+  batch 140: loss=0.302751 cutout=2093
+  batch 141: loss=0.318823 cutout=1521
+  batch 142: loss=0.305795 cutout=2148
+  batch 143: loss=0.323130 cutout=2266
+
+Single Station Model - Epoch 1:
+  val_loss: 0.328737
+  loss: 0.359816
+  val_loss_pure: 0.317016
+  loss_pure: 0.348475
+  val_reg: 0.011721
+  reg: 0.011340
+  lr: 0.00070000
+  weight_norms: conv2d_0=1.3134 conv1d_0=6.8761 wf_mlp_0=26.1876 mag_mlp_0=15.3065 mu=2.5411
+
+Single Station Model - Epoch 2:
+  val_loss: 0.313456
+  loss: 0.313975
+  val_loss_pure: 0.303436
+  loss_pure: 0.303542
+  val_reg: 0.010020
+  reg: 0.010433
+  lr: 0.00070000
+  weight_norms: conv2d_0=1.3595 conv1d_0=7.2849 wf_mlp_0=27.1986 mag_mlp_0=15.3193 mu=2.5205
+
+Single Station Model - Epoch 3:
+  val_loss: 0.284825
+  loss: 0.298532
+  val_loss_pure: 0.275823
+  loss_pure: 0.289169
+  val_reg: 0.009002
+  reg: 0.009363
+  lr: 0.00070000
+  weight_norms: conv2d_0=1.3841 conv1d_0=7.7972 wf_mlp_0=27.8729 mag_mlp_0=15.3236 mu=2.5004
+
+Single Station Model - Epoch 4:
+  val_loss: 0.283412
+  loss: 0.291630
+  val_loss_pure: 0.274749
+  loss_pure: 0.282829
+  val_reg: 0.008662
+  reg: 0.008801
+  lr: 0.00070000
+  weight_norms: conv2d_0=1.4064 conv1d_0=8.2088 wf_mlp_0=28.5726 mag_mlp_0=15.3208 mu=2.4903
+
+Single Station Model - Epoch 5:
+  val_loss: 0.281479
+  loss: 0.290033
+  val_loss_pure: 0.272946
+  loss_pure: 0.281484
+  val_reg: 0.008532
+  reg: 0.008549
+  lr: 0.00070000
+  weight_norms: conv2d_0=1.4251 conv1d_0=8.5552 wf_mlp_0=29.1052 mag_mlp_0=15.3450 mu=2.4874
+
+Single Station Model - Epoch 6:
+  val_loss: 0.279836
+  loss: 0.277851
+  val_loss_pure: 0.271426
+  loss_pure: 0.269447
+  val_reg: 0.008410
+  reg: 0.008404
+  lr: 0.00070000
+  weight_norms: conv2d_0=1.4588 conv1d_0=8.8747 wf_mlp_0=29.6537 mag_mlp_0=15.3434 mu=2.4811
+
+Single Station Model - Epoch 7:
+  val_loss: 0.272896
+  loss: 0.271287
+  val_loss_pure: 0.264664
+  loss_pure: 0.263006
+  val_reg: 0.008232
+  reg: 0.008281
+  lr: 0.00070000
+  weight_norms: conv2d_0=1.4878 conv1d_0=9.1731 wf_mlp_0=30.2596 mag_mlp_0=15.3438 mu=2.4809
+
+Single Station Model - Epoch 8:
+  val_loss: 0.274852
+  loss: 0.269206
+  val_loss_pure: 0.266664
+  loss_pure: 0.260983
+  val_reg: 0.008188
+  reg: 0.008223
+  lr: 0.00070000
+  weight_norms: conv2d_0=1.5192 conv1d_0=9.4310 wf_mlp_0=30.9373 mag_mlp_0=15.3552 mu=2.4767
+
+Single Station Model - Epoch 9:
+  val_loss: 0.267362
+  loss: 0.270439
+  val_loss_pure: 0.259160
+  loss_pure: 0.262241
+  val_reg: 0.008202
+  reg: 0.008197
+  lr: 0.00070000
+  weight_norms: conv2d_0=1.5498 conv1d_0=9.6949 wf_mlp_0=31.6417 mag_mlp_0=15.3740 mu=2.4730
+
+Single Station Model - Epoch 10:
+  val_loss: 0.274710
+  loss: 0.280835
+  val_loss_pure: 0.266504
+  loss_pure: 0.272655
+  val_reg: 0.008206
+  reg: 0.008180
+  lr: 0.00070000
+  weight_norms: conv2d_0=1.5781 conv1d_0=10.0396 wf_mlp_0=32.3833 mag_mlp_0=15.3911 mu=2.4701
+
+Single Station Model - Epoch 11:
+  val_loss: 0.263843
+  loss: 0.262150
+  val_loss_pure: 0.255655
+  loss_pure: 0.253957
+  val_reg: 0.008189
+  reg: 0.008193
+  lr: 0.00070000
+  weight_norms: conv2d_0=1.6076 conv1d_0=10.3161 wf_mlp_0=33.0075 mag_mlp_0=15.4417 mu=2.4671
+
+Single Station Model - Epoch 12:
+  val_loss: 0.260473
+  loss: 0.264345
+  val_loss_pure: 0.252300
+  loss_pure: 0.256164
+  val_reg: 0.008173
+  reg: 0.008181
+  lr: 0.00070000
+  weight_norms: conv2d_0=1.6364 conv1d_0=10.5735 wf_mlp_0=33.7709 mag_mlp_0=15.4919 mu=2.4649
+
+Single Station Model - Epoch 13:
+  val_loss: 0.272923
+  loss: 0.265065
+  val_loss_pure: 0.264766
+  loss_pure: 0.256896
+  val_reg: 0.008157
+  reg: 0.008169
+  lr: 0.00070000
+  weight_norms: conv2d_0=1.6724 conv1d_0=10.8365 wf_mlp_0=34.4782 mag_mlp_0=15.5597 mu=2.4615
+
+Single Station Model - Epoch 14:
+  val_loss: 0.256128
+  loss: 0.263314
+  val_loss_pure: 0.247958
+  loss_pure: 0.255148
+  val_reg: 0.008171
+  reg: 0.008167
+  lr: 0.00070000
+  weight_norms: conv2d_0=1.7059 conv1d_0=11.0742 wf_mlp_0=35.1848 mag_mlp_0=15.6251 mu=2.4599
+
+Single Station Model - Epoch 15:
+  val_loss: 0.263676
+  loss: 0.265641
+  val_loss_pure: 0.255522
+  loss_pure: 0.257484
+  val_reg: 0.008154
+  reg: 0.008157
+  lr: 0.00070000
+  weight_norms: conv2d_0=1.7318 conv1d_0=11.3355 wf_mlp_0=35.7460 mag_mlp_0=15.6727 mu=2.4561
+
+Single Station Model - Epoch 16:
+  val_loss: 0.255971
+  loss: 0.258357
+  val_loss_pure: 0.247812
+  loss_pure: 0.250201
+  val_reg: 0.008159
+  reg: 0.008156
+  lr: 0.00070000
+  weight_norms: conv2d_0=1.7607 conv1d_0=11.5644 wf_mlp_0=36.4679 mag_mlp_0=15.7371 mu=2.4539
+
+Single Station Model - Epoch 17:
+  val_loss: 0.254251
+  loss: 0.259472
+  val_loss_pure: 0.246099
+  loss_pure: 0.251322
+  val_reg: 0.008152
+  reg: 0.008149
+  lr: 0.00070000
+  weight_norms: conv2d_0=1.7836 conv1d_0=11.7799 wf_mlp_0=37.1131 mag_mlp_0=15.7810 mu=2.4501
+
+Single Station Model - Epoch 18:
+  val_loss: 0.252894
+  loss: 0.259953
+  val_loss_pure: 0.244739
+  loss_pure: 0.251807
+  val_reg: 0.008155
+  reg: 0.008146
+  lr: 0.00070000
+  weight_norms: conv2d_0=1.8045 conv1d_0=12.0313 wf_mlp_0=37.8046 mag_mlp_0=15.8012 mu=2.4472
+
+Single Station Model - Epoch 19:
+  val_loss: 0.249072
+  loss: 0.256844
+  val_loss_pure: 0.240932
+  loss_pure: 0.248699
+  val_reg: 0.008140
+  reg: 0.008145
+  lr: 0.00070000
+  weight_norms: conv2d_0=1.8239 conv1d_0=12.2665 wf_mlp_0=38.5750 mag_mlp_0=15.8488 mu=2.4425
+
+Single Station Model - Epoch 20:
+  val_loss: 0.252943
+  loss: 0.259493
+  val_loss_pure: 0.244804
+  loss_pure: 0.251352
+  val_reg: 0.008139
+  reg: 0.008141
+  lr: 0.00070000
+  weight_norms: conv2d_0=1.8468 conv1d_0=12.5254 wf_mlp_0=39.3459 mag_mlp_0=15.9225 mu=2.4389
+
+Single Station Model - Epoch 21:
+  val_loss: 0.251012
+  loss: 0.251826
+  val_loss_pure: 0.242869
+  loss_pure: 0.243686
+  val_reg: 0.008143
+  reg: 0.008140
+  lr: 0.00070000
+  weight_norms: conv2d_0=1.8617 conv1d_0=12.7454 wf_mlp_0=39.9107 mag_mlp_0=15.9804 mu=2.4353
+
+Single Station Model - Epoch 22:
+  val_loss: 0.263256
+  loss: 0.248553
+  val_loss_pure: 0.255121
+  loss_pure: 0.240417
+  val_reg: 0.008136
+  reg: 0.008136
+  lr: 0.00070000
+  weight_norms: conv2d_0=1.8704 conv1d_0=12.9309 wf_mlp_0=40.5401 mag_mlp_0=16.0454 mu=2.4320
+
+Single Station Model - Epoch 23:
+  val_loss: 0.242075
+  loss: 0.249151
+  val_loss_pure: 0.233941
+  loss_pure: 0.241016
+  val_reg: 0.008134
+  reg: 0.008135
+  lr: 0.00070000
+  weight_norms: conv2d_0=1.8890 conv1d_0=13.1734 wf_mlp_0=41.3073 mag_mlp_0=16.1070 mu=2.4275
+
+Single Station Model - Epoch 24:
+  val_loss: 0.249941
+  loss: 0.245567
+  val_loss_pure: 0.241820
+  loss_pure: 0.237434
+  val_reg: 0.008120
+  reg: 0.008134
+  lr: 0.00070000
+  weight_norms: conv2d_0=1.8958 conv1d_0=13.3895 wf_mlp_0=41.9165 mag_mlp_0=16.1643 mu=2.4225
+
+Single Station Model - Epoch 25:
+  val_loss: 0.242016
+  loss: 0.245072
+  val_loss_pure: 0.233890
+  loss_pure: 0.236941
+  val_reg: 0.008126
+  reg: 0.008131
+  lr: 0.00070000
+  weight_norms: conv2d_0=1.9071 conv1d_0=13.5942 wf_mlp_0=42.5634 mag_mlp_0=16.2344 mu=2.4185
+
+Single Station Model - Epoch 26:
+  val_loss: 0.249079
+  loss: 0.249560
+  val_loss_pure: 0.240952
+  loss_pure: 0.241432
+  val_reg: 0.008127
+  reg: 0.008128
+  lr: 0.00070000
+  weight_norms: conv2d_0=1.9229 conv1d_0=13.8029 wf_mlp_0=43.2265 mag_mlp_0=16.3031 mu=2.4130
+
+Single Station Model - Epoch 27:
+  val_loss: 0.245092
+  loss: 0.247573
+  val_loss_pure: 0.236958
+  loss_pure: 0.239449
+  val_reg: 0.008134
+  reg: 0.008124
+  lr: 0.00070000
+  weight_norms: conv2d_0=1.9308 conv1d_0=14.0520 wf_mlp_0=43.9344 mag_mlp_0=16.3591 mu=2.4089
+
+Single Station Model - Epoch 28:
+  val_loss: 0.246004
+  loss: 0.253541
+  val_loss_pure: 0.237883
+  loss_pure: 0.245416
+  val_reg: 0.008121
+  reg: 0.008125
+  lr: 0.00070000
+  weight_norms: conv2d_0=1.9423 conv1d_0=14.2727 wf_mlp_0=44.4791 mag_mlp_0=16.4167 mu=2.4036
+
+Single Station Model - Epoch 29:
+  val_loss: 0.247156
+  loss: 0.243236
+  val_loss_pure: 0.239031
+  loss_pure: 0.235112
+  val_reg: 0.008125
+  reg: 0.008124
+  lr: 0.00070000
+  weight_norms: conv2d_0=1.9494 conv1d_0=14.4449 wf_mlp_0=45.0264 mag_mlp_0=16.4862 mu=2.3989
+
+Single Station Model - Epoch 30:
+  val_loss: 0.240748
+  loss: 0.249890
+  val_loss_pure: 0.232625
+  loss_pure: 0.241768
+  val_reg: 0.008122
+  reg: 0.008122
+  lr: 0.00070000
+  weight_norms: conv2d_0=1.9553 conv1d_0=14.6301 wf_mlp_0=45.6078 mag_mlp_0=16.5403 mu=2.3948
+
+Single Station Model - Epoch 31:
+  val_loss: 0.266274
+  loss: 0.244463
+  val_loss_pure: 0.258144
+  loss_pure: 0.236343
+  val_reg: 0.008130
+  reg: 0.008120
+  lr: 0.00070000
+  weight_norms: conv2d_0=1.9644 conv1d_0=14.8362 wf_mlp_0=46.1875 mag_mlp_0=16.6203 mu=2.3903
+
+Single Station Model - Epoch 32:
+  val_loss: 0.238015
+  loss: 0.242853
+  val_loss_pure: 0.229894
+  loss_pure: 0.234735
+  val_reg: 0.008121
+  reg: 0.008118
+  lr: 0.00070000
+  weight_norms: conv2d_0=1.9762 conv1d_0=15.0339 wf_mlp_0=46.8640 mag_mlp_0=16.7031 mu=2.3863
+
+Single Station Model - Epoch 33:
+  val_loss: 0.238987
+  loss: 0.241480
+  val_loss_pure: 0.230872
+  loss_pure: 0.233364
+  val_reg: 0.008115
+  reg: 0.008116
+  lr: 0.00070000
+  weight_norms: conv2d_0=1.9819 conv1d_0=15.1985 wf_mlp_0=47.4292 mag_mlp_0=16.7992 mu=2.3828
+
+Single Station Model - Epoch 34:
+  val_loss: 0.255457
+  loss: 0.240290
+  val_loss_pure: 0.247338
+  loss_pure: 0.232176
+  val_reg: 0.008120
+  reg: 0.008114
+  lr: 0.00070000
+  weight_norms: conv2d_0=1.9829 conv1d_0=15.3782 wf_mlp_0=48.0376 mag_mlp_0=16.8752 mu=2.3784
+
+Single Station Model - Epoch 35:
+  val_loss: 0.249637
+  loss: 0.244906
+  val_loss_pure: 0.241535
+  loss_pure: 0.236793
+  val_reg: 0.008103
+  reg: 0.008113
+  lr: 0.00070000
+  weight_norms: conv2d_0=1.9905 conv1d_0=15.5817 wf_mlp_0=48.6776 mag_mlp_0=16.9650 mu=2.3736
+
+Single Station Model - Epoch 36:
+  val_loss: 0.236482
+  loss: 0.246829
+  val_loss_pure: 0.228373
+  loss_pure: 0.238720
+  val_reg: 0.008109
+  reg: 0.008109
+  lr: 0.00070000
+  weight_norms: conv2d_0=2.0060 conv1d_0=15.7850 wf_mlp_0=49.2849 mag_mlp_0=17.0655 mu=2.3697
+
+Single Station Model - Epoch 37:
+  val_loss: 0.249312
+  loss: 0.241922
+  val_loss_pure: 0.241205
+  loss_pure: 0.233814
+  val_reg: 0.008106
+  reg: 0.008108
+  lr: 0.00070000
+  weight_norms: conv2d_0=2.0106 conv1d_0=15.9308 wf_mlp_0=49.8251 mag_mlp_0=17.1362 mu=2.3656
+
+Single Station Model - Epoch 38:
+  val_loss: 0.246863
+  loss: 0.242010
+  val_loss_pure: 0.238760
+  loss_pure: 0.233904
+  val_reg: 0.008103
+  reg: 0.008106
+  lr: 0.00070000
+  weight_norms: conv2d_0=2.0159 conv1d_0=16.0960 wf_mlp_0=50.4479 mag_mlp_0=17.2090 mu=2.3611
+
+Single Station Model - Epoch 39:
+  val_loss: 0.247744
+  loss: 0.232123
+  val_loss_pure: 0.239644
+  loss_pure: 0.224019
+  val_reg: 0.008101
+  reg: 0.008105
+  lr: 0.00070000
+  weight_norms: conv2d_0=2.0267 conv1d_0=16.2784 wf_mlp_0=51.0120 mag_mlp_0=17.2762 mu=2.3570
+
+Single Station Model - Epoch 40:
+  val_loss: 0.236763
+  loss: 0.242756
+  val_loss_pure: 0.228659
+  loss_pure: 0.234650
+  val_reg: 0.008103
+  reg: 0.008105
+  lr: 0.00070000
+  weight_norms: conv2d_0=2.0353 conv1d_0=16.4479 wf_mlp_0=51.5683 mag_mlp_0=17.3734 mu=2.3535
+
+Single Station Model - Epoch 41:
+  val_loss: 0.249042
+  loss: 0.235102
+  val_loss_pure: 0.240931
+  loss_pure: 0.227000
+  val_reg: 0.008111
+  reg: 0.008103
+  lr: 0.00070000
+  >>> LR REDUCED to 0.00021000 (reduction #1)
+  weight_norms: conv2d_0=2.0414 conv1d_0=16.6246 wf_mlp_0=52.1539 mag_mlp_0=17.4640 mu=2.3495
+
+Single Station Model - Epoch 42:
+  val_loss: 0.241268
+  loss: 0.228363
+  val_loss_pure: 0.233168
+  loss_pure: 0.220257
+  val_reg: 0.008100
+  reg: 0.008106
+  lr: 0.00021000
+  weight_norms: conv2d_0=2.0428 conv1d_0=16.6383 wf_mlp_0=52.2214 mag_mlp_0=17.4828 mu=2.3491
+
+Single Station Model - Epoch 43:
+  val_loss: 0.237359
+  loss: 0.225095
+  val_loss_pure: 0.229253
+  loss_pure: 0.216990
+  val_reg: 0.008106
+  reg: 0.008105
+  lr: 0.00021000
+  weight_norms: conv2d_0=2.0435 conv1d_0=16.6525 wf_mlp_0=52.2738 mag_mlp_0=17.5027 mu=2.3484
+
+Single Station Model - Epoch 44:
+  val_loss: 0.246493
+  loss: 0.224514
+  val_loss_pure: 0.238390
+  loss_pure: 0.216411
+  val_reg: 0.008103
+  reg: 0.008103
+  lr: 0.00021000
+  weight_norms: conv2d_0=2.0439 conv1d_0=16.6640 wf_mlp_0=52.3378 mag_mlp_0=17.5297 mu=2.3473
+
+Single Station Model - Epoch 45:
+  val_loss: 0.237223
+  loss: 0.229716
+  val_loss_pure: 0.229123
+  loss_pure: 0.221613
+  val_reg: 0.008100
+  reg: 0.008103
+  lr: 0.00021000
+  weight_norms: conv2d_0=2.0443 conv1d_0=16.6856 wf_mlp_0=52.3973 mag_mlp_0=17.5518 mu=2.3466
+
+Single Station Model - Epoch 46:
+  val_loss: 0.242209
+  loss: 0.230160
+  val_loss_pure: 0.234109
+  loss_pure: 0.222058
+  val_reg: 0.008100
+  reg: 0.008102
+  lr: 0.00021000
+  >>> LR REDUCED to 0.00006300 (reduction #2)
+  weight_norms: conv2d_0=2.0468 conv1d_0=16.7052 wf_mlp_0=52.4635 mag_mlp_0=17.5813 mu=2.3456
+
+Single Station Model - Epoch 47:
+  val_loss: 0.242321
+  loss: 0.225254
+  val_loss_pure: 0.234221
+  loss_pure: 0.217154
+  val_reg: 0.008100
+  reg: 0.008100
+  lr: 0.00006300
+  weight_norms: conv2d_0=2.0469 conv1d_0=16.7104 wf_mlp_0=52.4748 mag_mlp_0=17.5926 mu=2.3457
+
+Single Station Model - Epoch 48:
+  val_loss: 0.242162
+  loss: 0.224435
+  val_loss_pure: 0.234059
+  loss_pure: 0.216334
+  val_reg: 0.008102
+  reg: 0.008101
+  lr: 0.00006300
+  weight_norms: conv2d_0=2.0473 conv1d_0=16.7113 wf_mlp_0=52.4867 mag_mlp_0=17.6009 mu=2.3456
+
+Single Station Model - Epoch 49:
+  val_loss: 0.239005
+  loss: 0.225082
+  val_loss_pure: 0.230904
+  loss_pure: 0.216981
+  val_reg: 0.008100
+  reg: 0.008101
+  lr: 0.00006300
+  weight_norms: conv2d_0=2.0477 conv1d_0=16.7140 wf_mlp_0=52.4984 mag_mlp_0=17.6134 mu=2.3452
+
+Single Station Model - Epoch 50:
+  val_loss: 0.245571
+  loss: 0.230000
+  val_loss_pure: 0.237470
+  loss_pure: 0.221899
+  val_reg: 0.008101
+  reg: 0.008102
+  lr: 0.00006300
+  weight_norms: conv2d_0=2.0484 conv1d_0=16.7157 wf_mlp_0=52.5068 mag_mlp_0=17.6193 mu=2.3451
+
+============================================================
+Generator Dataset Expansion - TRAIN_DATASET_0
+============================================================
+  Original events: 42534
+  After magnitude_resampling: 54146
+  After upsample_high_station_events: 67812
+  After on_epoch_end (with oversample): 67812
+  Samples per epoch: 67
+  Batch size: 1024
+  Batches per epoch: 67
+
+============================================================
+Generator Dataset Expansion - VALIDATION_DATASET_0
+============================================================
+  Original events: 7087
+  After magnitude_resampling: 9143
+  After upsample_high_station_events: 11501
+  After on_epoch_end (with oversample): 46004
+  Samples per epoch: 45
+  Batch size: 1024
+  Batches per epoch: 45
+
+============================================================
+Generator Configuration Parameters
+============================================================
+  batch_size: 1024
+  magnitude_resampling: 1.5
+  min_upsample_magnitude: 4
+  upsample_high_station_events: 10
+  oversample (train): 1
+  oversample (validation): 4
+  selection_skew: 1000
+  pga_selection_skew: 1000
+  select_first: False
+  trigger_based: True
+  station_blinding: True
+  label_smoothing (train): True
+  sliding_window: False
+  cutout_start: -1 s
+  cutout_end: 25 s
+  translate: False
+  transform_target_only: False
+  pos_offset: [0, 12]
+
+============================================================
+First Batch Statistics (Train Generator)
+============================================================
+  Batch size: 1024
+  Waveforms shape: (1024, 25, 3000, 3)
+  Metadata shape: (1024, 25, 3)
+  Stations per event - min: 1, max: 16, mean: 2.76
+  Waveform statistics:
+    Mean: -0.000000
+    Std: 0.001243
+    Min: -1.011814
+    Max: 1.145783
+  Metadata (coordinates) statistics:
+    Mean: -35.529101
+    Std: 34.954827
+    Min: -85.886220
+    Max: 4.480000
+  Magnitude distribution in batch:
+    Mean: -2.894472
+    Std: 0.809515
+    Min: -4.567374
+    Max: 0.665852
+    First 5: [-2.49973608652479, -2.29079074345616, -2.8844805438839076, -2.49973608652479, -2.49973608652479, -2.8844805438839076, -2.29079074345616, -2.29079074345616, -2.8844805438839076, -2.8844805438839076, -2.29079074345616, -2.49973608652479, -2.8844805438839076, -2.8844805438839076, -2.29079074345616, -3.592424560880714, -2.6068855620695373, -2.785661849529546, -2.785661849529546, -3.0116997455427947, -3.0116997455427947, -3.592424560880714, -2.6068855620695373, -2.785661849529546, -3.0116997455427947, -2.785661849529546, -2.6068855620695373, -3.592424560880714, -3.592424560880714, -3.0116997455427947, -2.831211528306989, -2.831211528306989, -2.8496813217079033, -1.9637117701655806, -2.9870132098192044, -2.353989364493074, -2.8496813217079033, -2.0778470671706595, -2.8496813217079033, -2.353989364493074, -2.831211528306989, -2.8496813217079033, -2.353989364493074, -2.0778470671706595, -2.9870132098192044, -3.5652196391853197, -3.5652196391853197, -4.113822590876273, -4.113822590876273, -3.5652196391853197, -4.113822590876273, -4.113822590876273, -4.113822590876273, -4.113822590876273, -3.5652196391853197, -4.113822590876273, -3.5652196391853197, -4.113822590876273, -3.5652196391853197, -3.5652196391853197, -2.7422386348613186, -4.113588516489042, -2.7139973343653385, -3.5486801889587407, -3.2175166384922953, -3.1807059759466076, -3.023747155576201, -2.973347271258624, -3.5690032945549417, -2.3571225070974986, -3.495889825095056, -2.548922376927539, -3.028416296583006, -2.725138911589981, -2.8693390044929177]
+
+============================================================
+Event Dataset Information - TRAIN  
+============================================================
+Total events: 42534
+Magnitude key: magnitude
+
+Magnitude Statistics:
+  Mean: 3.222916
+  Std: 0.662642
+  Min: 1.100000
+  Max: 7.700000
+  Median: 3.100000
+  25th percentile: 2.700000
+  75th percentile: 3.600000
+
+First 5 magnitudes: [5.1, 4.3, 3.5, 3.1, 4.7]
+Last 5 magnitudes: [2.9, 2.6, 2.5, 2.9, 2.9]
+
+
+============================================================
+Event Dataset Information - DEV  
+============================================================
+Total events: 7087
+Magnitude key: magnitude
+
+Magnitude Statistics:
+  Mean: 3.250444
+  Std: 0.671256
+  Min: 1.000000
+  Max: 8.200000
+  Median: 3.100000
+  25th percentile: 2.800000
+  75th percentile: 3.600000
+
+First 5 magnitudes: [3.9, 3.1, 5.6, 3.0, 5.7]
+Last 5 magnitudes: [2.6, 2.7, 2.7, 2.5, 2.6]
+
+
+============================================================
+Training Full Model
+============================================================
+CHECKPOINT: Before Full-Model Training Loop | Hash=f8cf9a3f Next=0.90334779
+CHECKPOINT: Full-Model Epoch 1 Begin | Hash=f8cf9a3f Next=0.90334779
+
+============================================================
+Index Order Verification (First Epoch)
+============================================================
+  First 20 indexes from train_generator.indexes:
+    [(0, 64), (0, 27), (0, 66), (0, 37), (0, 9), (0, 48), (0, 6), (0, 33), (0, 7), (0, 51), (0, 29), (0, 14), (0, 59), (0, 55), (0, 58), (0, 21), (0, 20), (0, 18), (0, 12), (0, 4)]
+  Total indexes in generator: 67
+  Shuffle enabled: True
+CHECKPOINT: Full-Model Epoch 1 Batch 0 Before __getitem__ | Hash=f8cf9a3f Next=0.90334779
+CHECKPOINT: Full-Model Epoch 1 Batch 0 After optimizer.step | Hash=f8cf9a3f Next=0.90334779
+CHECKPOINT: Full-Model Epoch 1 Batch 1 Before __getitem__ | Hash=f8cf9a3f Next=0.90334779
+CHECKPOINT: Full-Model Epoch 1 Batch 1 After optimizer.step | Hash=f8cf9a3f Next=0.90334779
+CHECKPOINT: Full-Model Epoch 1 Batch 2 Before __getitem__ | Hash=f8cf9a3f Next=0.90334779
+CHECKPOINT: Full-Model Epoch 1 Batch 2 After optimizer.step | Hash=f8cf9a3f Next=0.90334779
+CHECKPOINT: Full-Model Epoch 1 Before Validation | Hash=f8cf9a3f Next=0.90334779
+CHECKPOINT: Full-Model Epoch 1 After Validation | Hash=f8cf9a3f Next=0.90334779
+
+Full Model - Epoch 1:
+  val_loss: 0.316190
+  loss: 0.333102
+  val_loss_pure: 0.300250
+  loss_pure: 0.317576
+  val_reg: 0.015940
+  reg: 0.015526
+  lr: 0.000233
+CHECKPOINT: Full-Model Epoch 1 Before on_epoch_end | Hash=f8cf9a3f Next=0.90334779
+CHECKPOINT: Full-Model Epoch 1 After on_epoch_end | Hash=f8cf9a3f Next=0.96929760
+CHECKPOINT: Full-Model Epoch 1 End | Hash=f8cf9a3f Next=0.96929760
+CHECKPOINT: Full-Model Epoch 2 Begin | Hash=f8cf9a3f Next=0.96929760
+CHECKPOINT: Full-Model Epoch 2 Batch 0 Before __getitem__ | Hash=f8cf9a3f Next=0.96929760
+CHECKPOINT: Full-Model Epoch 2 Batch 0 After optimizer.step | Hash=f8cf9a3f Next=0.96929760
+CHECKPOINT: Full-Model Epoch 2 Batch 1 Before __getitem__ | Hash=f8cf9a3f Next=0.96929760
+CHECKPOINT: Full-Model Epoch 2 Batch 1 After optimizer.step | Hash=f8cf9a3f Next=0.96929760
+CHECKPOINT: Full-Model Epoch 2 Batch 2 Before __getitem__ | Hash=f8cf9a3f Next=0.96929760
+CHECKPOINT: Full-Model Epoch 2 Batch 2 After optimizer.step | Hash=f8cf9a3f Next=0.96929760
+CHECKPOINT: Full-Model Epoch 2 Before Validation | Hash=f8cf9a3f Next=0.96929760
+CHECKPOINT: Full-Model Epoch 2 After Validation | Hash=f8cf9a3f Next=0.96929760
+
+Full Model - Epoch 2:
+  val_loss: 0.276691
+  loss: 0.286993
+  val_loss_pure: 0.261339
+  loss_pure: 0.271204
+  val_reg: 0.015352
+  reg: 0.015788
+  lr: 0.000467
+CHECKPOINT: Full-Model Epoch 2 Before on_epoch_end | Hash=f8cf9a3f Next=0.96929760
+CHECKPOINT: Full-Model Epoch 2 After on_epoch_end | Hash=f8cf9a3f Next=0.27998564
+CHECKPOINT: Full-Model Epoch 2 End | Hash=f8cf9a3f Next=0.27998564
+
+Full Model - Epoch 3:
+  val_loss: 0.211229
+  loss: 0.248748
+  val_loss_pure: 0.195995
+  loss_pure: 0.233577
+  val_reg: 0.015235
+  reg: 0.015171
+  lr: 0.000700
+CHECKPOINT: Full-Model Epoch 3 Before on_epoch_end | Hash=f8cf9a3f Next=0.27998564
+CHECKPOINT: Full-Model Epoch 3 After on_epoch_end | Hash=f8cf9a3f Next=0.31838568
+
+Full Model - Epoch 4:
+  val_loss: 0.198893
+  loss: 0.196666
+  val_loss_pure: 0.183716
+  loss_pure: 0.181760
+  val_reg: 0.015178
+  reg: 0.014906
+  lr: 0.000700
+CHECKPOINT: Full-Model Epoch 4 Before on_epoch_end | Hash=f8cf9a3f Next=0.31838568
+CHECKPOINT: Full-Model Epoch 4 After on_epoch_end | Hash=e96f402e Next=0.60183904
+
+Full Model - Epoch 5:
+  val_loss: 0.226702
+  loss: 0.255666
+  val_loss_pure: 0.212438
+  loss_pure: 0.241953
+  val_reg: 0.014264
+  reg: 0.013713
+  lr: 0.000700
+CHECKPOINT: Full-Model Epoch 5 Before on_epoch_end | Hash=e96f402e Next=0.60183904
+CHECKPOINT: Full-Model Epoch 5 After on_epoch_end | Hash=e96f402e Next=0.01486805
+
+Full Model - Epoch 6:
+  val_loss: 0.272406
+  loss: 0.237763
+  val_loss_pure: 0.259703
+  loss_pure: 0.224157
+  val_reg: 0.012703
+  reg: 0.013606
+  lr: 0.000700
+CHECKPOINT: Full-Model Epoch 6 Before on_epoch_end | Hash=e96f402e Next=0.01486805
+CHECKPOINT: Full-Model Epoch 6 After on_epoch_end | Hash=e96f402e Next=0.22136584
+
+Full Model - Epoch 7:
+  val_loss: 0.207796
+  loss: 0.226151
+  val_loss_pure: 0.194566
+  loss_pure: 0.213035
+  val_reg: 0.013229
+  reg: 0.013116
+  lr: 0.000700
+CHECKPOINT: Full-Model Epoch 7 Before on_epoch_end | Hash=e96f402e Next=0.22136584
+CHECKPOINT: Full-Model Epoch 7 After on_epoch_end | Hash=e96f402e Next=0.76799243
+
+Full Model - Epoch 8:
+  val_loss: 0.216918
+  loss: 0.205194
+  val_loss_pure: 0.203945
+  loss_pure: 0.192527
+  val_reg: 0.012974
+  reg: 0.012667
+  lr: 0.000700
+CHECKPOINT: Full-Model Epoch 8 Before on_epoch_end | Hash=e96f402e Next=0.76799243
+CHECKPOINT: Full-Model Epoch 8 After on_epoch_end | Hash=e38abf4a Next=0.47571105
+
+Full Model - Epoch 9:
+  val_loss: 0.192861
+  loss: 0.202961
+  val_loss_pure: 0.180532
+  loss_pure: 0.190832
+  val_reg: 0.012329
+  reg: 0.012129
+  lr: 0.000700
+CHECKPOINT: Full-Model Epoch 9 Before on_epoch_end | Hash=e38abf4a Next=0.47571105
+CHECKPOINT: Full-Model Epoch 9 After on_epoch_end | Hash=e38abf4a Next=0.69754724
+
+Full Model - Epoch 10:
+  val_loss: 0.167959
+  loss: 0.201195
+  val_loss_pure: 0.156831
+  loss_pure: 0.189507
+  val_reg: 0.011128
+  reg: 0.011688
+  lr: 0.000700
+CHECKPOINT: Full-Model Epoch 10 Before on_epoch_end | Hash=e38abf4a Next=0.69754724
+CHECKPOINT: Full-Model Epoch 10 After on_epoch_end | Hash=e38abf4a Next=0.33340171
+
+Full Model - Epoch 11:
+  val_loss: 0.174259
+  loss: 0.182851
+  val_loss_pure: 0.162841
+  loss_pure: 0.171476
+  val_reg: 0.011418
+  reg: 0.011375
+  lr: 0.000700
+CHECKPOINT: Full-Model Epoch 11 Before on_epoch_end | Hash=e38abf4a Next=0.33340171
+CHECKPOINT: Full-Model Epoch 11 After on_epoch_end | Hash=e38abf4a Next=0.70391761
+
+Full Model - Epoch 12:
+  val_loss: 0.175030
+  loss: 0.148883
+  val_loss_pure: 0.164132
+  loss_pure: 0.137441
+  val_reg: 0.010898
+  reg: 0.011442
+  lr: 0.000700
+CHECKPOINT: Full-Model Epoch 12 Before on_epoch_end | Hash=e38abf4a Next=0.70391761
+CHECKPOINT: Full-Model Epoch 12 After on_epoch_end | Hash=b822a3f8 Next=0.39883694
+
+Full Model - Epoch 13:
+  val_loss: 0.167096
+  loss: 0.165424
+  val_loss_pure: 0.156072
+  loss_pure: 0.154429
+  val_reg: 0.011025
+  reg: 0.010994
+  lr: 0.000700
+CHECKPOINT: Full-Model Epoch 13 Before on_epoch_end | Hash=b822a3f8 Next=0.39883694
+CHECKPOINT: Full-Model Epoch 13 After on_epoch_end | Hash=b822a3f8 Next=0.90937933
+
+Full Model - Epoch 14:
+  val_loss: 0.154134
+  loss: 0.154422
+  val_loss_pure: 0.143292
+  loss_pure: 0.143516
+  val_reg: 0.010842
+  reg: 0.010906
+  lr: 0.000700
+CHECKPOINT: Full-Model Epoch 14 Before on_epoch_end | Hash=b822a3f8 Next=0.90937933
+CHECKPOINT: Full-Model Epoch 14 After on_epoch_end | Hash=b822a3f8 Next=0.07607979
+
+Full Model - Epoch 15:
+  val_loss: 0.181982
+  loss: 0.172085
+  val_loss_pure: 0.171617
+  loss_pure: 0.161538
+  val_reg: 0.010364
+  reg: 0.010546
+  lr: 0.000700
+CHECKPOINT: Full-Model Epoch 15 Before on_epoch_end | Hash=b822a3f8 Next=0.07607979
+CHECKPOINT: Full-Model Epoch 15 After on_epoch_end | Hash=b822a3f8 Next=0.12557942
+
+Full Model - Epoch 16:
+  val_loss: 0.197557
+  loss: 0.170055
+  val_loss_pure: 0.187521
+  loss_pure: 0.159669
+  val_reg: 0.010036
+  reg: 0.010385
+  lr: 0.000700
+CHECKPOINT: Full-Model Epoch 16 Before on_epoch_end | Hash=b822a3f8 Next=0.12557942
+CHECKPOINT: Full-Model Epoch 16 After on_epoch_end | Hash=6e3bca21 Next=0.09862664
+
+Full Model - Epoch 17:
+  val_loss: 0.196867
+  loss: 0.185222
+  val_loss_pure: 0.187016
+  loss_pure: 0.175076
+  val_reg: 0.009851
+  reg: 0.010146
+  lr: 0.000700
+CHECKPOINT: Full-Model Epoch 17 Before on_epoch_end | Hash=6e3bca21 Next=0.09862664
+CHECKPOINT: Full-Model Epoch 17 After on_epoch_end | Hash=6e3bca21 Next=0.48758902
+
+Full Model - Epoch 18:
+  val_loss: 0.195961
+  loss: 0.172345
+  val_loss_pure: 0.186044
+  loss_pure: 0.162186
+  val_reg: 0.009917
+  reg: 0.010159
+  lr: 0.000700
+CHECKPOINT: Full-Model Epoch 18 Before on_epoch_end | Hash=6e3bca21 Next=0.48758902
+CHECKPOINT: Full-Model Epoch 18 After on_epoch_end | Hash=6e3bca21 Next=0.82693197
+
+Full Model - Epoch 19:
+  val_loss: 0.184865
+  loss: 0.186371
+  val_loss_pure: 0.174394
+  loss_pure: 0.176276
+  val_reg: 0.010470
+  reg: 0.010095
+  lr: 0.000700
+CHECKPOINT: Full-Model Epoch 19 Before on_epoch_end | Hash=6e3bca21 Next=0.82693197
+CHECKPOINT: Full-Model Epoch 19 After on_epoch_end | Hash=6e3bca21 Next=0.97751462
+
+Full Model - Epoch 20:
+  val_loss: 0.162491
+  loss: 0.161405
+  val_loss_pure: 0.152216
+  loss_pure: 0.151251
+  val_reg: 0.010275
+  reg: 0.010153
+  lr: 0.000700
+CHECKPOINT: Full-Model Epoch 20 Before on_epoch_end | Hash=6e3bca21 Next=0.97751462
+CHECKPOINT: Full-Model Epoch 20 After on_epoch_end | Hash=04d4534f Next=0.20670676
+
+Full Model - Epoch 21:
+  val_loss: 0.172464
+  loss: 0.151997
+  val_loss_pure: 0.162285
+  loss_pure: 0.141811
+  val_reg: 0.010179
+  reg: 0.010187
+  lr: 0.000700
+CHECKPOINT: Full-Model Epoch 21 Before on_epoch_end | Hash=04d4534f Next=0.20670676
+CHECKPOINT: Full-Model Epoch 21 After on_epoch_end | Hash=04d4534f Next=0.85841649
+
+Full Model - Epoch 22:
+  val_loss: 0.159512
+  loss: 0.164326
+  val_loss_pure: 0.149293
+  loss_pure: 0.154213
+  val_reg: 0.010219
+  reg: 0.010114
+  lr: 0.000210
+CHECKPOINT: Full-Model Epoch 22 Before on_epoch_end | Hash=04d4534f Next=0.85841649
+CHECKPOINT: Full-Model Epoch 22 After on_epoch_end | Hash=04d4534f Next=0.96930372
+
+Full Model - Epoch 23:
+  val_loss: 0.162003
+  loss: 0.154649
+  val_loss_pure: 0.151838
+  loss_pure: 0.144476
+  val_reg: 0.010164
+  reg: 0.010173
+  lr: 0.000210
+CHECKPOINT: Full-Model Epoch 23 Before on_epoch_end | Hash=04d4534f Next=0.96930372
+CHECKPOINT: Full-Model Epoch 23 After on_epoch_end | Hash=04d4534f Next=0.03989630
+
+Full Model - Epoch 24:
+  val_loss: 0.147963
+  loss: 0.152866
+  val_loss_pure: 0.137695
+  loss_pure: 0.142693
+  val_reg: 0.010268
+  reg: 0.010173
+  lr: 0.000210
+CHECKPOINT: Full-Model Epoch 24 Before on_epoch_end | Hash=04d4534f Next=0.03989630
+CHECKPOINT: Full-Model Epoch 24 After on_epoch_end | Hash=52219b23 Next=0.83300122
+
+Full Model - Epoch 25:
+  val_loss: 0.163910
+  loss: 0.149576
+  val_loss_pure: 0.153774
+  loss_pure: 0.139383
+  val_reg: 0.010136
+  reg: 0.010193
+  lr: 0.000210
+CHECKPOINT: Full-Model Epoch 25 Before on_epoch_end | Hash=52219b23 Next=0.83300122
+CHECKPOINT: Full-Model Epoch 25 After on_epoch_end | Hash=52219b23 Next=0.44231555
+
+Full Model - Epoch 26:
+  val_loss: 0.163275
+  loss: 0.142649
+  val_loss_pure: 0.153167
+  loss_pure: 0.132416
+  val_reg: 0.010108
+  reg: 0.010233
+  lr: 0.000210
+CHECKPOINT: Full-Model Epoch 26 Before on_epoch_end | Hash=52219b23 Next=0.44231555
+CHECKPOINT: Full-Model Epoch 26 After on_epoch_end | Hash=52219b23 Next=0.03856481
+
+Full Model - Epoch 27:
+  val_loss: 0.150597
+  loss: 0.144351
+  val_loss_pure: 0.140401
+  loss_pure: 0.134142
+  val_reg: 0.010196
+  reg: 0.010209
+  lr: 0.000210
+CHECKPOINT: Full-Model Epoch 27 Before on_epoch_end | Hash=52219b23 Next=0.03856481
+CHECKPOINT: Full-Model Epoch 27 After on_epoch_end | Hash=52219b23 Next=0.72604995
+
+Full Model - Epoch 28:
+  val_loss: 0.176250
+  loss: 0.152488
+  val_loss_pure: 0.166166
+  loss_pure: 0.142336
+  val_reg: 0.010084
+  reg: 0.010152
+  lr: 0.000210
+CHECKPOINT: Full-Model Epoch 28 Before on_epoch_end | Hash=52219b23 Next=0.72604995
+CHECKPOINT: Full-Model Epoch 28 After on_epoch_end | Hash=9585ba26 Next=0.96649565
+
+Full Model - Epoch 29:
+  val_loss: 0.146142
+  loss: 0.147542
+  val_loss_pure: 0.135905
+  loss_pure: 0.137395
+  val_reg: 0.010237
+  reg: 0.010147
+  lr: 0.000210
+CHECKPOINT: Full-Model Epoch 29 Before on_epoch_end | Hash=9585ba26 Next=0.96649565
+CHECKPOINT: Full-Model Epoch 29 After on_epoch_end | Hash=9585ba26 Next=0.36432773
+
+Full Model - Epoch 30:
+  val_loss: 0.156481
+  loss: 0.152501
+  val_loss_pure: 0.146269
+  loss_pure: 0.142393
+  val_reg: 0.010212
+  reg: 0.010108
+  lr: 0.000210
+CHECKPOINT: Full-Model Epoch 30 Before on_epoch_end | Hash=9585ba26 Next=0.36432773
+CHECKPOINT: Full-Model Epoch 30 After on_epoch_end | Hash=9585ba26 Next=0.78689166
+
+Full Model - Epoch 31:
+  val_loss: 0.164459
+  loss: 0.141568
+  val_loss_pure: 0.154369
+  loss_pure: 0.131418
+  val_reg: 0.010090
+  reg: 0.010149
+  lr: 0.000210
+CHECKPOINT: Full-Model Epoch 31 Before on_epoch_end | Hash=9585ba26 Next=0.78689166
+CHECKPOINT: Full-Model Epoch 31 After on_epoch_end | Hash=9585ba26 Next=0.34285506
+
+Full Model - Epoch 32:
+  val_loss: 0.162329
+  loss: 0.155508
+  val_loss_pure: 0.152214
+  loss_pure: 0.145457
+  val_reg: 0.010115
+  reg: 0.010051
+  lr: 0.000210
+CHECKPOINT: Full-Model Epoch 32 Before on_epoch_end | Hash=9585ba26 Next=0.34285506
+CHECKPOINT: Full-Model Epoch 32 After on_epoch_end | Hash=b7a90a4a Next=0.73924511
+
+Full Model - Epoch 33:
+  val_loss: 0.141143
+  loss: 0.144860
+  val_loss_pure: 0.130911
+  loss_pure: 0.134759
+  val_reg: 0.010233
+  reg: 0.010101
+  lr: 0.000210
+CHECKPOINT: Full-Model Epoch 33 Before on_epoch_end | Hash=b7a90a4a Next=0.73924511
+CHECKPOINT: Full-Model Epoch 33 After on_epoch_end | Hash=b7a90a4a Next=0.60248248
+
+Full Model - Epoch 34:
+  val_loss: 0.157626
+  loss: 0.138512
+  val_loss_pure: 0.147510
+  loss_pure: 0.128394
+  val_reg: 0.010116
+  reg: 0.010119
+  lr: 0.000210
+CHECKPOINT: Full-Model Epoch 34 Before on_epoch_end | Hash=b7a90a4a Next=0.60248248
+CHECKPOINT: Full-Model Epoch 34 After on_epoch_end | Hash=b7a90a4a Next=0.27466501
+
+Full Model - Epoch 35:
+  val_loss: 0.166924
+  loss: 0.152161
+  val_loss_pure: 0.156895
+  loss_pure: 0.142123
+  val_reg: 0.010029
+  reg: 0.010038
+  lr: 0.000210
+CHECKPOINT: Full-Model Epoch 35 Before on_epoch_end | Hash=b7a90a4a Next=0.27466501
+CHECKPOINT: Full-Model Epoch 35 After on_epoch_end | Hash=b7a90a4a Next=0.40144606
+
+Full Model - Epoch 36:
+  val_loss: 0.175067
+  loss: 0.140730
+  val_loss_pure: 0.165089
+  loss_pure: 0.130663
+  val_reg: 0.009979
+  reg: 0.010068
+  lr: 0.000210
+CHECKPOINT: Full-Model Epoch 36 Before on_epoch_end | Hash=b7a90a4a Next=0.40144606
+CHECKPOINT: Full-Model Epoch 36 After on_epoch_end | Hash=85d55b1f Next=0.02285235
+
+Full Model - Epoch 37:
+  val_loss: 0.163365
+  loss: 0.135875
+  val_loss_pure: 0.153350
+  loss_pure: 0.125798
+  val_reg: 0.010016
+  reg: 0.010077
+  lr: 0.000210
+CHECKPOINT: Full-Model Epoch 37 Before on_epoch_end | Hash=85d55b1f Next=0.02285235
+CHECKPOINT: Full-Model Epoch 37 After on_epoch_end | Hash=85d55b1f Next=0.38119400
+
+Full Model - Epoch 38:
+  val_loss: 0.141252
+  loss: 0.129709
+  val_loss_pure: 0.131081
+  loss_pure: 0.119605
+  val_reg: 0.010171
+  reg: 0.010104
+  lr: 0.000210
+CHECKPOINT: Full-Model Epoch 38 Before on_epoch_end | Hash=85d55b1f Next=0.38119400
+CHECKPOINT: Full-Model Epoch 38 After on_epoch_end | Hash=85d55b1f Next=0.39637872
+
+Full Model - Epoch 39:
+  val_loss: 0.145783
+  loss: 0.167318
+  val_loss_pure: 0.135748
+  loss_pure: 0.157437
+  val_reg: 0.010035
+  reg: 0.009882
+  lr: 0.000210
+CHECKPOINT: Full-Model Epoch 39 Before on_epoch_end | Hash=85d55b1f Next=0.39637872
+CHECKPOINT: Full-Model Epoch 39 After on_epoch_end | Hash=85d55b1f Next=0.50374582
+
+Full Model - Epoch 40:
+  val_loss: 0.146795
+  loss: 0.147002
+  val_loss_pure: 0.136825
+  loss_pure: 0.137059
+  val_reg: 0.009971
+  reg: 0.009942
+  lr: 0.000210
+CHECKPOINT: Full-Model Epoch 40 Before on_epoch_end | Hash=85d55b1f Next=0.50374582
+CHECKPOINT: Full-Model Epoch 40 After on_epoch_end | Hash=85d55b1f Next=0.10974054
+
+Full Model - Epoch 41:
+  val_loss: 0.148332
+  loss: 0.142521
+  val_loss_pure: 0.138353
+  loss_pure: 0.132597
+  val_reg: 0.009979
+  reg: 0.009924
+  lr: 0.000063
+CHECKPOINT: Full-Model Epoch 41 Before on_epoch_end | Hash=85d55b1f Next=0.10974054
+CHECKPOINT: Full-Model Epoch 41 After on_epoch_end | Hash=ffd49852 Next=0.40566382
+
+Full Model - Epoch 42:
+  val_loss: 0.158699
+  loss: 0.131576
+  val_loss_pure: 0.148740
+  loss_pure: 0.121560
+  val_reg: 0.009959
+  reg: 0.010016
+  lr: 0.000063
+CHECKPOINT: Full-Model Epoch 42 Before on_epoch_end | Hash=ffd49852 Next=0.40566382
+CHECKPOINT: Full-Model Epoch 42 After on_epoch_end | Hash=ffd49852 Next=0.02506212
+
+Full Model - Epoch 43:
+  val_loss: 0.164996
+  loss: 0.142901
+  val_loss_pure: 0.155067
+  loss_pure: 0.132944
+  val_reg: 0.009929
+  reg: 0.009957
+  lr: 0.000063
+CHECKPOINT: Full-Model Epoch 43 Before on_epoch_end | Hash=ffd49852 Next=0.02506212
+CHECKPOINT: Full-Model Epoch 43 After on_epoch_end | Hash=ffd49852 Next=0.77181778
+
+Full Model - Epoch 44:
+  val_loss: 0.154162
+  loss: 0.127803
+  val_loss_pure: 0.144184
+  loss_pure: 0.117759
+  val_reg: 0.009978
+  reg: 0.010045
+  lr: 0.000063
+CHECKPOINT: Full-Model Epoch 44 Before on_epoch_end | Hash=ffd49852 Next=0.77181778
+CHECKPOINT: Full-Model Epoch 44 After on_epoch_end | Hash=f40f8a44 Next=0.66445621
+
+Full Model - Epoch 45:
+  val_loss: 0.152655
+  loss: 0.128707
+  val_loss_pure: 0.142654
+  loss_pure: 0.118668
+  val_reg: 0.010001
+  reg: 0.010039
+  lr: 0.000063
+CHECKPOINT: Full-Model Epoch 45 Before on_epoch_end | Hash=f40f8a44 Next=0.66445621
+CHECKPOINT: Full-Model Epoch 45 After on_epoch_end | Hash=f40f8a44 Next=0.34006908
+
+Full Model - Epoch 46:
+  val_loss: 0.144516
+  loss: 0.134895
+  val_loss_pure: 0.134480
+  loss_pure: 0.124897
+  val_reg: 0.010036
+  reg: 0.009998
+  lr: 0.000063
+CHECKPOINT: Full-Model Epoch 46 Before on_epoch_end | Hash=f40f8a44 Next=0.34006908
+CHECKPOINT: Full-Model Epoch 46 After on_epoch_end | Hash=f40f8a44 Next=0.80654923
+
+Full Model - Epoch 47:
+  val_loss: 0.147115
+  loss: 0.137863
+  val_loss_pure: 0.137097
+  loss_pure: 0.127876
+  val_reg: 0.010018
+  reg: 0.009987
+  lr: 0.000063
+CHECKPOINT: Full-Model Epoch 47 Before on_epoch_end | Hash=f40f8a44 Next=0.80654923
+CHECKPOINT: Full-Model Epoch 47 After on_epoch_end | Hash=f40f8a44 Next=0.06757767
+
+Full Model - Epoch 48:
+  val_loss: 0.158580
+  loss: 0.149504
+  val_loss_pure: 0.148623
+  loss_pure: 0.139581
+  val_reg: 0.009957
+  reg: 0.009922
+  lr: 0.000019
+CHECKPOINT: Full-Model Epoch 48 Before on_epoch_end | Hash=f40f8a44 Next=0.06757767
+CHECKPOINT: Full-Model Epoch 48 After on_epoch_end | Hash=8cb21268 Next=0.52227383
+
+Full Model - Epoch 49:
+  val_loss: 0.155559
+  loss: 0.141190
+  val_loss_pure: 0.145570
+  loss_pure: 0.131223
+  val_reg: 0.009989
+  reg: 0.009967
+  lr: 0.000019
+CHECKPOINT: Full-Model Epoch 49 Before on_epoch_end | Hash=8cb21268 Next=0.52227383
+CHECKPOINT: Full-Model Epoch 49 After on_epoch_end | Hash=8cb21268 Next=0.18927480
+
+Full Model - Epoch 50:
+  val_loss: 0.140205
+  loss: 0.140418
+  val_loss_pure: 0.130145
+  loss_pure: 0.130452
+  val_reg: 0.010060
+  reg: 0.009966
+  lr: 0.000019
+CHECKPOINT: Full-Model Epoch 50 Before on_epoch_end | Hash=8cb21268 Next=0.18927480
+CHECKPOINT: Full-Model Epoch 50 After on_epoch_end | Hash=8cb21268 Next=0.10663986
+
+Full Model - Epoch 51:
+  val_loss: 0.140289
+  loss: 0.124849
+  val_loss_pure: 0.130220
+  loss_pure: 0.114791
+  val_reg: 0.010068
+  reg: 0.010058
+  lr: 0.000019
+CHECKPOINT: Full-Model Epoch 51 Before on_epoch_end | Hash=8cb21268 Next=0.10663986
+CHECKPOINT: Full-Model Epoch 51 After on_epoch_end | Hash=8cb21268 Next=0.80801167
+
+Full Model - Epoch 52:
+  val_loss: 0.146410
+  loss: 0.142907
+  val_loss_pure: 0.136381
+  loss_pure: 0.132940
+  val_reg: 0.010029
+  reg: 0.009967
+  lr: 0.000019
+CHECKPOINT: Full-Model Epoch 52 Before on_epoch_end | Hash=8cb21268 Next=0.80801167
+CHECKPOINT: Full-Model Epoch 52 After on_epoch_end | Hash=0aa2df8e Next=0.35399752
+
+Full Model - Epoch 53:
+  val_loss: 0.170039
+  loss: 0.143547
+  val_loss_pure: 0.160145
+  loss_pure: 0.133604
+  val_reg: 0.009894
+  reg: 0.009943
+  lr: 0.000019
+CHECKPOINT: Full-Model Epoch 53 Before on_epoch_end | Hash=0aa2df8e Next=0.35399752
+CHECKPOINT: Full-Model Epoch 53 After on_epoch_end | Hash=0aa2df8e Next=0.20061249
+
+Full Model - Epoch 54:
+  val_loss: 0.134779
+  loss: 0.129463
+  val_loss_pure: 0.124688
+  loss_pure: 0.119431
+  val_reg: 0.010091
+  reg: 0.010032
+  lr: 0.000019
+CHECKPOINT: Full-Model Epoch 54 Before on_epoch_end | Hash=0aa2df8e Next=0.20061249
+CHECKPOINT: Full-Model Epoch 54 After on_epoch_end | Hash=0aa2df8e Next=0.46563922
+
+Full Model - Epoch 55:
+  val_loss: 0.149351
+  loss: 0.129797
+  val_loss_pure: 0.139342
+  loss_pure: 0.119777
+  val_reg: 0.010008
+  reg: 0.010020
+  lr: 0.000019
+CHECKPOINT: Full-Model Epoch 55 Before on_epoch_end | Hash=0aa2df8e Next=0.46563922
+CHECKPOINT: Full-Model Epoch 55 After on_epoch_end | Hash=0aa2df8e Next=0.85650359
+
+Full Model - Epoch 56:
+  val_loss: 0.156575
+  loss: 0.128118
+  val_loss_pure: 0.146595
+  loss_pure: 0.118083
+  val_reg: 0.009980
+  reg: 0.010035
+  lr: 0.000019
+CHECKPOINT: Full-Model Epoch 56 Before on_epoch_end | Hash=0aa2df8e Next=0.85650359
+CHECKPOINT: Full-Model Epoch 56 After on_epoch_end | Hash=0aa2df8e Next=0.72780719
+
+Full Model - Epoch 57:
+  val_loss: 0.160915
+  loss: 0.128854
+  val_loss_pure: 0.150977
+  loss_pure: 0.118838
+  val_reg: 0.009938
+  reg: 0.010016
+  lr: 0.000019
+CHECKPOINT: Full-Model Epoch 57 Before on_epoch_end | Hash=0aa2df8e Next=0.72780719
+CHECKPOINT: Full-Model Epoch 57 After on_epoch_end | Hash=84c092d6 Next=0.95129457
+
+Full Model - Epoch 58:
+  val_loss: 0.149822
+  loss: 0.144543
+  val_loss_pure: 0.139813
+  loss_pure: 0.134593
+  val_reg: 0.010009
+  reg: 0.009949
+  lr: 0.000019
+CHECKPOINT: Full-Model Epoch 58 Before on_epoch_end | Hash=84c092d6 Next=0.95129457
+CHECKPOINT: Full-Model Epoch 58 After on_epoch_end | Hash=84c092d6 Next=0.36780554
+
+Full Model - Epoch 59:
+  val_loss: 0.146113
+  loss: 0.149923
+  val_loss_pure: 0.136100
+  loss_pure: 0.140019
+  val_reg: 0.010013
+  reg: 0.009905
+  lr: 0.000019
+CHECKPOINT: Full-Model Epoch 59 Before on_epoch_end | Hash=84c092d6 Next=0.36780554
+CHECKPOINT: Full-Model Epoch 59 After on_epoch_end | Hash=84c092d6 Next=0.34551072
+
+Full Model - Epoch 60:
+  val_loss: 0.154541
+  loss: 0.137603
+  val_loss_pure: 0.144570
+  loss_pure: 0.127638
+  val_reg: 0.009972
+  reg: 0.009965
+  lr: 0.000019
+CHECKPOINT: Full-Model Epoch 60 Before on_epoch_end | Hash=84c092d6 Next=0.34551072
+CHECKPOINT: Full-Model Epoch 60 After on_epoch_end | Hash=84c092d6 Next=0.74355315
+
+Full Model - Epoch 61:
+  val_loss: 0.161754
+  loss: 0.139903
+  val_loss_pure: 0.151829
+  loss_pure: 0.129949
+  val_reg: 0.009925
+  reg: 0.009954
+  lr: 0.000019
+CHECKPOINT: Full-Model Epoch 61 Before on_epoch_end | Hash=84c092d6 Next=0.74355315
+CHECKPOINT: Full-Model Epoch 61 After on_epoch_end | Hash=0ea5bc15 Next=0.33284945
+
+Full Model - Epoch 62:
+  val_loss: 0.143218
+  loss: 0.156291
+  val_loss_pure: 0.133187
+  loss_pure: 0.146425
+  val_reg: 0.010031
+  reg: 0.009866
+  lr: 0.000006
+CHECKPOINT: Full-Model Epoch 62 Before on_epoch_end | Hash=0ea5bc15 Next=0.33284945
+CHECKPOINT: Full-Model Epoch 62 After on_epoch_end | Hash=0ea5bc15 Next=0.75911609
+
+Full Model - Epoch 63:
+  val_loss: 0.153643
+  loss: 0.133297
+  val_loss_pure: 0.143667
+  loss_pure: 0.123315
+  val_reg: 0.009976
+  reg: 0.009982
+  lr: 0.000006
+CHECKPOINT: Full-Model Epoch 63 Before on_epoch_end | Hash=0ea5bc15 Next=0.75911609
+CHECKPOINT: Full-Model Epoch 63 After on_epoch_end | Hash=0ea5bc15 Next=0.47148043
+
+Full Model - Epoch 64:
+  val_loss: 0.143745
+  loss: 0.138549
+  val_loss_pure: 0.133718
+  loss_pure: 0.128594
+  val_reg: 0.010027
+  reg: 0.009955
+  lr: 0.000006
+CHECKPOINT: Full-Model Epoch 64 Before on_epoch_end | Hash=0ea5bc15 Next=0.47148043
+CHECKPOINT: Full-Model Epoch 64 After on_epoch_end | Hash=0ea5bc15 Next=0.88511005
+
+Full Model - Epoch 65:
+  val_loss: 0.164692
+  loss: 0.140658
+  val_loss_pure: 0.154782
+  loss_pure: 0.130719
+  val_reg: 0.009910
+  reg: 0.009940
+  lr: 0.000006
+CHECKPOINT: Full-Model Epoch 65 Before on_epoch_end | Hash=0ea5bc15 Next=0.88511005
+CHECKPOINT: Full-Model Epoch 65 After on_epoch_end | Hash=1e24a5c7 Next=0.28587937
+
+Full Model - Epoch 66:
+  val_loss: 0.155262
+  loss: 0.122838
+  val_loss_pure: 0.145299
+  loss_pure: 0.112788
+  val_reg: 0.009963
+  reg: 0.010050
+  lr: 0.000006
+CHECKPOINT: Full-Model Epoch 66 Before on_epoch_end | Hash=1e24a5c7 Next=0.28587937
+CHECKPOINT: Full-Model Epoch 66 After on_epoch_end | Hash=1e24a5c7 Next=0.43548707
+
+Full Model - Epoch 67:
+  val_loss: 0.143189
+  loss: 0.145825
+  val_loss_pure: 0.133149
+  loss_pure: 0.135910
+  val_reg: 0.010040
+  reg: 0.009915
+  lr: 0.000006
+CHECKPOINT: Full-Model Epoch 67 Before on_epoch_end | Hash=1e24a5c7 Next=0.43548707
+CHECKPOINT: Full-Model Epoch 67 After on_epoch_end | Hash=1e24a5c7 Next=0.58142795
+
+Full Model - Epoch 68:
+  val_loss: 0.148573
+  loss: 0.128496
+  val_loss_pure: 0.138580
+  loss_pure: 0.118483
+  val_reg: 0.009993
+  reg: 0.010014
+  lr: 0.000006
+CHECKPOINT: Full-Model Epoch 68 Before on_epoch_end | Hash=1e24a5c7 Next=0.58142795
+CHECKPOINT: Full-Model Epoch 68 After on_epoch_end | Hash=1e24a5c7 Next=0.96692798
+
+Full Model - Epoch 69:
+  val_loss: 0.146342
+  loss: 0.147226
+  val_loss_pure: 0.136334
+  loss_pure: 0.137311
+  val_reg: 0.010007
+  reg: 0.009915
+  lr: 0.000002
+CHECKPOINT: Full-Model Epoch 69 Before on_epoch_end | Hash=1e24a5c7 Next=0.96692798
+CHECKPOINT: Full-Model Epoch 69 After on_epoch_end | Hash=bcc9391f Next=0.49175055
+
+Full Model - Epoch 70:
+  val_loss: 0.153293
+  loss: 0.136510
+  val_loss_pure: 0.143319
+  loss_pure: 0.126547
+  val_reg: 0.009974
+  reg: 0.009963
+  lr: 0.000002
+CHECKPOINT: Full-Model Epoch 70 Before on_epoch_end | Hash=bcc9391f Next=0.49175055
+CHECKPOINT: Full-Model Epoch 70 After on_epoch_end | Hash=bcc9391f Next=0.64026076
+
+Full Model - Epoch 71:
+  val_loss: 0.143924
+  loss: 0.149201
+  val_loss_pure: 0.133902
+  loss_pure: 0.139306
+  val_reg: 0.010022
+  reg: 0.009895
+  lr: 0.000002
+CHECKPOINT: Full-Model Epoch 71 Before on_epoch_end | Hash=bcc9391f Next=0.64026076
+CHECKPOINT: Full-Model Epoch 71 After on_epoch_end | Hash=bcc9391f Next=0.76854428
+
+Full Model - Epoch 72:
+  val_loss: 0.163087
+  loss: 0.146312
+  val_loss_pure: 0.153172
+  loss_pure: 0.136409
+  val_reg: 0.009915
+  reg: 0.009903
+  lr: 0.000002
+CHECKPOINT: Full-Model Epoch 72 Before on_epoch_end | Hash=bcc9391f Next=0.76854428
+CHECKPOINT: Full-Model Epoch 72 After on_epoch_end | Hash=bcc9391f Next=0.60410721
+
+Full Model - Epoch 73:
+  val_loss: 0.142110
+  loss: 0.129046
+  val_loss_pure: 0.132081
+  loss_pure: 0.119039
+  val_reg: 0.010029
+  reg: 0.010006
+  lr: 0.000002
+CHECKPOINT: Full-Model Epoch 73 Before on_epoch_end | Hash=bcc9391f Next=0.60410721
+CHECKPOINT: Full-Model Epoch 73 After on_epoch_end | Hash=7075e2b2 Next=0.19254346
+
+Full Model - Epoch 74:
+  val_loss: 0.155149
+  loss: 0.150518
+  val_loss_pure: 0.145191
+  loss_pure: 0.140626
+  val_reg: 0.009958
+  reg: 0.009892
+  lr: 0.000002
+CHECKPOINT: Full-Model Epoch 74 Before on_epoch_end | Hash=7075e2b2 Next=0.19254346
+CHECKPOINT: Full-Model Epoch 74 After on_epoch_end | Hash=7075e2b2 Next=0.88363150
+
+Full Model - Epoch 75:
+  val_loss: 0.145117
+  loss: 0.136120
+  val_loss_pure: 0.135095
+  loss_pure: 0.126165
+  val_reg: 0.010022
+  reg: 0.009956
+  lr: 0.000002
+CHECKPOINT: Full-Model Epoch 75 Before on_epoch_end | Hash=7075e2b2 Next=0.88363150
+CHECKPOINT: Full-Model Epoch 75 After on_epoch_end | Hash=7075e2b2 Next=0.15851981
+
+Full Model - Epoch 76:
+  val_loss: 0.150568
+  loss: 0.127469
+  val_loss_pure: 0.140584
+  loss_pure: 0.117448
+  val_reg: 0.009984
+  reg: 0.010020
+  lr: 0.000001
+CHECKPOINT: Full-Model Epoch 76 Before on_epoch_end | Hash=7075e2b2 Next=0.15851981
+CHECKPOINT: Full-Model Epoch 76 After on_epoch_end | Hash=7075e2b2 Next=0.66535407
+
+Full Model - Epoch 77:
+  val_loss: 0.137260
+  loss: 0.140562
+  val_loss_pure: 0.127202
+  loss_pure: 0.130621
+  val_reg: 0.010058
+  reg: 0.009941
+  lr: 0.000001
+CHECKPOINT: Full-Model Epoch 77 Before on_epoch_end | Hash=7075e2b2 Next=0.66535407
+CHECKPOINT: Full-Model Epoch 77 After on_epoch_end | Hash=e7dfab66 Next=0.84798430
+
+Full Model - Epoch 78:
+  val_loss: 0.148525
+  loss: 0.127674
+  val_loss_pure: 0.138531
+  loss_pure: 0.117664
+  val_reg: 0.009994
+  reg: 0.010010
+  lr: 0.000001
+CHECKPOINT: Full-Model Epoch 78 Before on_epoch_end | Hash=e7dfab66 Next=0.84798430
+CHECKPOINT: Full-Model Epoch 78 After on_epoch_end | Hash=e7dfab66 Next=0.47351505
+
+Full Model - Epoch 79:
+  val_loss: 0.177526
+  loss: 0.129596
+  val_loss_pure: 0.167685
+  loss_pure: 0.119590
+  val_reg: 0.009841
+  reg: 0.010007
+  lr: 0.000001
+CHECKPOINT: Full-Model Epoch 79 Before on_epoch_end | Hash=e7dfab66 Next=0.47351505
+CHECKPOINT: Full-Model Epoch 79 After on_epoch_end | Hash=e7dfab66 Next=0.28780697
+
+Full Model - Epoch 80:
+  val_loss: 0.158374
+  loss: 0.128593
+  val_loss_pure: 0.148432
+  loss_pure: 0.118592
+  val_reg: 0.009942
+  reg: 0.010001
+  lr: 0.000001
+CHECKPOINT: Full-Model Epoch 80 Before on_epoch_end | Hash=e7dfab66 Next=0.28780697
+CHECKPOINT: Full-Model Epoch 80 After on_epoch_end | Hash=e7dfab66 Next=0.36092672
+
+Full Model - Epoch 81:
+  val_loss: 0.146637
+  loss: 0.125576
+  val_loss_pure: 0.136630
+  loss_pure: 0.115555
+  val_reg: 0.010007
+  reg: 0.010021
+  lr: 0.000001
+CHECKPOINT: Full-Model Epoch 81 Before on_epoch_end | Hash=e7dfab66 Next=0.36092672
+CHECKPOINT: Full-Model Epoch 81 After on_epoch_end | Hash=e7dfab66 Next=0.62066969
+
+Full Model - Epoch 82:
+  val_loss: 0.144574
+  loss: 0.137161
+  val_loss_pure: 0.134563
+  loss_pure: 0.127194
+  val_reg: 0.010011
+  reg: 0.009967
+  lr: 0.000001
+CHECKPOINT: Full-Model Epoch 82 Before on_epoch_end | Hash=e7dfab66 Next=0.62066969
+CHECKPOINT: Full-Model Epoch 82 After on_epoch_end | Hash=08b313ff Next=0.67524432
+
+Full Model - Epoch 83:
+  val_loss: 0.153219
+  loss: 0.142726
+  val_loss_pure: 0.143252
+  loss_pure: 0.132795
+  val_reg: 0.009967
+  reg: 0.009931
+  lr: 0.000000
+CHECKPOINT: Full-Model Epoch 83 Before on_epoch_end | Hash=08b313ff Next=0.67524432
+CHECKPOINT: Full-Model Epoch 83 After on_epoch_end | Hash=08b313ff Next=0.78468418
+
+Full Model - Epoch 84:
+  val_loss: 0.152649
+  loss: 0.148305
+  val_loss_pure: 0.142679
+  loss_pure: 0.138408
+  val_reg: 0.009970
+  reg: 0.009897
+  lr: 0.000000
+CHECKPOINT: Full-Model Epoch 84 Before on_epoch_end | Hash=08b313ff Next=0.78468418
+CHECKPOINT: Full-Model Epoch 84 After on_epoch_end | Hash=08b313ff Next=0.29592554
+
+Full Model - Epoch 85:
+  val_loss: 0.139526
+  loss: 0.134564
+  val_loss_pure: 0.129484
+  loss_pure: 0.124588
+  val_reg: 0.010042
+  reg: 0.009976
+  lr: 0.000000
+CHECKPOINT: Full-Model Epoch 85 Before on_epoch_end | Hash=08b313ff Next=0.29592554
+CHECKPOINT: Full-Model Epoch 85 After on_epoch_end | Hash=08b313ff Next=0.61158762
+
+Full Model - Epoch 86:
+  val_loss: 0.145588
+  loss: 0.123605
+  val_loss_pure: 0.135578
+  loss_pure: 0.113576
+  val_reg: 0.010010
+  reg: 0.010029
+  lr: 0.000000
+CHECKPOINT: Full-Model Epoch 86 Before on_epoch_end | Hash=08b313ff Next=0.61158762
+CHECKPOINT: Full-Model Epoch 86 After on_epoch_end | Hash=5acf0f80 Next=0.03789084
+
+Full Model - Epoch 87:
+  val_loss: 0.141078
+  loss: 0.142070
+  val_loss_pure: 0.131036
+  loss_pure: 0.132135
+  val_reg: 0.010042
+  reg: 0.009936
+  lr: 0.000000
+CHECKPOINT: Full-Model Epoch 87 Before on_epoch_end | Hash=5acf0f80 Next=0.03789084
+CHECKPOINT: Full-Model Epoch 87 After on_epoch_end | Hash=5acf0f80 Next=0.20660588
+
+Full Model - Epoch 88:
+  val_loss: 0.144015
+  loss: 0.142871
+  val_loss_pure: 0.133996
+  loss_pure: 0.132944
+  val_reg: 0.010019
+  reg: 0.009927
+  lr: 0.000000
+CHECKPOINT: Full-Model Epoch 88 Before on_epoch_end | Hash=5acf0f80 Next=0.20660588
+CHECKPOINT: Full-Model Epoch 88 After on_epoch_end | Hash=5acf0f80 Next=0.03361729
+
+Full Model - Epoch 89:
+  val_loss: 0.148006
+  loss: 0.134622
+  val_loss_pure: 0.138009
+  loss_pure: 0.124654
+  val_reg: 0.009996
+  reg: 0.009968
+  lr: 0.000000
+CHECKPOINT: Full-Model Epoch 89 Before on_epoch_end | Hash=5acf0f80 Next=0.03361729
+CHECKPOINT: Full-Model Epoch 89 After on_epoch_end | Hash=5acf0f80 Next=0.82666237
+
+Full Model - Epoch 90:
+  val_loss: 0.150251
+  loss: 0.134261
+  val_loss_pure: 0.140264
+  loss_pure: 0.124286
+  val_reg: 0.009987
+  reg: 0.009975
+  lr: 0.000000
+CHECKPOINT: Full-Model Epoch 90 Before on_epoch_end | Hash=5acf0f80 Next=0.82666237
+CHECKPOINT: Full-Model Epoch 90 After on_epoch_end | Hash=ed8987a6 Next=0.82933575
+
+Full Model - Epoch 91:
+  val_loss: 0.154190
+  loss: 0.136182
+  val_loss_pure: 0.144230
+  loss_pure: 0.126218
+  val_reg: 0.009960
+  reg: 0.009964
+  lr: 0.000000
+CHECKPOINT: Full-Model Epoch 91 Before on_epoch_end | Hash=ed8987a6 Next=0.82933575
+CHECKPOINT: Full-Model Epoch 91 After on_epoch_end | Hash=ed8987a6 Next=0.46526894
+
+Full Model - Epoch 92:
+  val_loss: 0.156576
+  loss: 0.152674
+  val_loss_pure: 0.146627
+  loss_pure: 0.142800
+  val_reg: 0.009949
+  reg: 0.009874
+  lr: 0.000000
+CHECKPOINT: Full-Model Epoch 92 Before on_epoch_end | Hash=ed8987a6 Next=0.46526894
+CHECKPOINT: Full-Model Epoch 92 After on_epoch_end | Hash=ed8987a6 Next=0.00774309
+
+Full Model - Epoch 93:
+  val_loss: 0.152600
+  loss: 0.153600
+  val_loss_pure: 0.142625
+  loss_pure: 0.143729
+  val_reg: 0.009975
+  reg: 0.009871
+  lr: 0.000000
+CHECKPOINT: Full-Model Epoch 93 Before on_epoch_end | Hash=ed8987a6 Next=0.00774309
+CHECKPOINT: Full-Model Epoch 93 After on_epoch_end | Hash=ed8987a6 Next=0.68246512
+
+Full Model - Epoch 94:
+  val_loss: 0.141559
+  loss: 0.131616
+  val_loss_pure: 0.131524
+  loss_pure: 0.121626
+  val_reg: 0.010034
+  reg: 0.009989
+  lr: 0.000000
+CHECKPOINT: Full-Model Epoch 94 Before on_epoch_end | Hash=ed8987a6 Next=0.68246512
+CHECKPOINT: Full-Model Epoch 94 After on_epoch_end | Hash=f22c091a Next=0.75990666
+
+Full Model - Epoch 95:
+  val_loss: 0.167122
+  loss: 0.133831
+  val_loss_pure: 0.157226
+  loss_pure: 0.123857
+  val_reg: 0.009896
+  reg: 0.009974
+  lr: 0.000000
+CHECKPOINT: Full-Model Epoch 95 Before on_epoch_end | Hash=f22c091a Next=0.75990666
+CHECKPOINT: Full-Model Epoch 95 After on_epoch_end | Hash=f22c091a Next=0.87426072
+
+Full Model - Epoch 96:
+  val_loss: 0.142410
+  loss: 0.123404
+  val_loss_pure: 0.132383
+  loss_pure: 0.113372
+  val_reg: 0.010027
+  reg: 0.010032
+  lr: 0.000000
+CHECKPOINT: Full-Model Epoch 96 Before on_epoch_end | Hash=f22c091a Next=0.87426072
+CHECKPOINT: Full-Model Epoch 96 After on_epoch_end | Hash=f22c091a Next=0.05829946
+
+Full Model - Epoch 97:
+  val_loss: 0.148273
+  loss: 0.126181
+  val_loss_pure: 0.138271
+  loss_pure: 0.116169
+  val_reg: 0.010002
+  reg: 0.010013
+  lr: 0.000000
+CHECKPOINT: Full-Model Epoch 97 Before on_epoch_end | Hash=f22c091a Next=0.05829946
+CHECKPOINT: Full-Model Epoch 97 After on_epoch_end | Hash=f22c091a Next=0.77517650
+
+Full Model - Epoch 98:
+  val_loss: 0.156618
+  loss: 0.123847
+  val_loss_pure: 0.146675
+  loss_pure: 0.113806
+  val_reg: 0.009944
+  reg: 0.010041
+  lr: 0.000000
+CHECKPOINT: Full-Model Epoch 98 Before on_epoch_end | Hash=f22c091a Next=0.77517650
+CHECKPOINT: Full-Model Epoch 98 After on_epoch_end | Hash=bf57ad1f Next=0.73202011
+
+Full Model - Epoch 99:
+  val_loss: 0.172108
+  loss: 0.140254
+  val_loss_pure: 0.162243
+  loss_pure: 0.130314
+  val_reg: 0.009866
+  reg: 0.009940
+  lr: 0.000000
+CHECKPOINT: Full-Model Epoch 99 Before on_epoch_end | Hash=bf57ad1f Next=0.73202011
+CHECKPOINT: Full-Model Epoch 99 After on_epoch_end | Hash=bf57ad1f Next=0.58122337
+
+Full Model - Epoch 100:
+  val_loss: 0.149054
+  loss: 0.142232
+  val_loss_pure: 0.139061
+  loss_pure: 0.132299
+  val_reg: 0.009993
+  reg: 0.009933
+  lr: 0.000000
+CHECKPOINT: Full-Model Epoch 100 Before on_epoch_end | Hash=bf57ad1f Next=0.58122337
+CHECKPOINT: Full-Model Epoch 100 After on_epoch_end | Hash=bf57ad1f Next=0.88106467

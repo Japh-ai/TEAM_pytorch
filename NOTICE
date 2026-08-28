@@ -1,0 +1,49 @@
+TEAM_pytorch - a PyTorch reimplementation of the Transformer Earthquake
+Alerting Model (TEAM).
+
+Copyright (C) 2026 Jorge Puente Huerta, Christian Sippl, Jannes Münchmeyer
+
+This program is free software: you can redistribute it and/or modify it under
+the terms of the GNU General Public License as published by the Free Software
+Foundation, either version 3 of the License, or (at your option) any later
+version. See the LICENSE file for the full text.
+
+This program is distributed in the hope that it will be useful, but WITHOUT ANY
+WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+PARTICULAR PURPOSE. See the GNU General Public License for more details.
+
+
+-------------------------------------------------------------------------------
+Derivation and upstream attribution
+-------------------------------------------------------------------------------
+
+This work is a derivative of TEAM (the Transformer Earthquake Alerting Model):
+
+    Copyright (C) 2021 Helmholtz Centre Potsdam GFZ German Research Centre for
+    Geosciences, Potsdam, Germany
+    Licensed under the GNU General Public License, Version 3
+    https://doi.org/10.5880/GFZ.2.4.2021.003
+
+
+Because TEAM is licensed under the GNU General Public License version 3, this
+repository is distributed under the same terms.
+
+TEAM is described in:
+
+    Münchmeyer, J., Bindi, D., Leser, U. and Tilmann, F. (2021).
+    The transformer earthquake alerting model: a new versatile approach to
+    earthquake early warning. Geophysical Journal International, 225(1),
+    646-656. https://doi.org/10.1093/gji/ggaa609
+
+When using this software, please cite the TEAM paper and the TEAM software DOI
+above in addition to this repository.
+
+
+-------------------------------------------------------------------------------
+Independence
+-------------------------------------------------------------------------------
+
+This project is an independent reimplementation. It is not produced, endorsed or
+supported by the Helmholtz Centre Potsdam GFZ German Research Centre for
+Geosciences. The name "TEAM" is used solely to identify the model architecture
+being reimplemented with modifications.
