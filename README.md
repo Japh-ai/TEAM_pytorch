@@ -183,4 +183,5 @@ If you use the dataset:
 
 GPL-3.0-or-later, as a work derived from TEAM (Copyright 2021 Helmholtz Centre
 Potsdam GFZ). See [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE). This is an
-independent reimplementation, not produced or endorsed by GFZ Potsdam.
+independent reimplementation, not produced or endorsed by the GFZ Helmholtz
+Centre for Geosciences.

@@ -44,6 +44,6 @@ Independence
 -------------------------------------------------------------------------------
 
 This project is an independent reimplementation. It is not produced, endorsed or
-supported by the Helmholtz Centre Potsdam GFZ German Research Centre for
-Geosciences. The name "TEAM" is used solely to identify the model architecture
-being reimplemented with modifications.
+supported by the GFZ Helmholtz Centre for Geosciences. The name "TEAM" is used
+solely to identify the model architecture being reimplemented with
+modifications.
