@@ -120,7 +120,7 @@ $PY paper_scenario_iquique.py \
     --output_dir "$OUT" \
     --event_ids 75757,75758,75947 \
     --alpha_schemes f1_timed --prob_sigmas 0 --continuous_alphas "" \
-    --team_exact --grid 60 \
+    --team_exact --grid 240 \
     --title "M8.2 Iquique mainshock and aftershocks" \
     --fig_name fig_iquique_sequence
 

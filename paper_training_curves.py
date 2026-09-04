@@ -7,7 +7,7 @@
 # Research Centre for Geosciences, licensed under the GNU General Public
 # License version 3 (doi:10.5880/GFZ.2.4.2021.003).
 #
-"""Publication-quality training-curve figure for the TEAM_pytorch Chile model.
+"""training-curve figure for the TEAM_pytorch Chile model.
 
 Usage:
 """
@@ -22,7 +22,7 @@ import numpy as np
 # ---------------------------------------------------------------------------
 
 def _iter_tfevents(path):
-    """Yield ``Event`` protobufs from one tfevents file, no CRC verification.
+    """
     """
     from tensorboard.compat.proto.event_pb2 import Event
     with open(path, "rb") as fh:

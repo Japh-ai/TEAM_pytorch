@@ -17,7 +17,7 @@ DIAGNOSTIC REPORT
 ============================================================
 Device: cuda
 Single station model parameters: 1250793
-Full model parameters: 13477353
+Full model parameters: 13477753
 Weight sharing (same object): True
 
 Model layer summary:
@@ -1298,12 +1298,12 @@ CHECKPOINT: Full-Model Epoch 1 Before Validation | Hash=f8cf9a3f Next=0.90334779
 CHECKPOINT: Full-Model Epoch 1 After Validation | Hash=f8cf9a3f Next=0.90334779
 
 Full Model - Epoch 1:
-  val_loss: 0.316190
-  loss: 0.333102
-  val_loss_pure: 0.300250
-  loss_pure: 0.317576
-  val_reg: 0.015940
-  reg: 0.015526
+  val_loss: 0.299903
+  loss: 0.337639
+  val_loss_pure: 0.283889
+  loss_pure: 0.321704
+  val_reg: 0.016014
+  reg: 0.015935
   lr: 0.000233
 CHECKPOINT: Full-Model Epoch 1 Before on_epoch_end | Hash=f8cf9a3f Next=0.90334779
 CHECKPOINT: Full-Model Epoch 1 After on_epoch_end | Hash=f8cf9a3f Next=0.96929760
@@ -1319,1091 +1319,1091 @@ CHECKPOINT: Full-Model Epoch 2 Before Validation | Hash=f8cf9a3f Next=0.96929760
 CHECKPOINT: Full-Model Epoch 2 After Validation | Hash=f8cf9a3f Next=0.96929760
 
 Full Model - Epoch 2:
-  val_loss: 0.276691
-  loss: 0.286993
-  val_loss_pure: 0.261339
-  loss_pure: 0.271204
-  val_reg: 0.015352
-  reg: 0.015788
+  val_loss: 0.230522
+  loss: 0.262554
+  val_loss_pure: 0.213715
+  loss_pure: 0.246103
+  val_reg: 0.016807
+  reg: 0.016451
   lr: 0.000467
 CHECKPOINT: Full-Model Epoch 2 Before on_epoch_end | Hash=f8cf9a3f Next=0.96929760
 CHECKPOINT: Full-Model Epoch 2 After on_epoch_end | Hash=f8cf9a3f Next=0.27998564
 CHECKPOINT: Full-Model Epoch 2 End | Hash=f8cf9a3f Next=0.27998564
 
 Full Model - Epoch 3:
-  val_loss: 0.211229
-  loss: 0.248748
-  val_loss_pure: 0.195995
-  loss_pure: 0.233577
-  val_reg: 0.015235
-  reg: 0.015171
+  val_loss: 0.264250
+  loss: 0.274404
+  val_loss_pure: 0.247990
+  loss_pure: 0.258965
+  val_reg: 0.016260
+  reg: 0.015440
   lr: 0.000700
 CHECKPOINT: Full-Model Epoch 3 Before on_epoch_end | Hash=f8cf9a3f Next=0.27998564
 CHECKPOINT: Full-Model Epoch 3 After on_epoch_end | Hash=f8cf9a3f Next=0.31838568
 
 Full Model - Epoch 4:
-  val_loss: 0.198893
-  loss: 0.196666
-  val_loss_pure: 0.183716
-  loss_pure: 0.181760
-  val_reg: 0.015178
-  reg: 0.014906
+  val_loss: 0.206436
+  loss: 0.214510
+  val_loss_pure: 0.190598
+  loss_pure: 0.199076
+  val_reg: 0.015837
+  reg: 0.015434
   lr: 0.000700
 CHECKPOINT: Full-Model Epoch 4 Before on_epoch_end | Hash=f8cf9a3f Next=0.31838568
 CHECKPOINT: Full-Model Epoch 4 After on_epoch_end | Hash=e96f402e Next=0.60183904
 
 Full Model - Epoch 5:
-  val_loss: 0.226702
-  loss: 0.255666
-  val_loss_pure: 0.212438
-  loss_pure: 0.241953
-  val_reg: 0.014264
-  reg: 0.013713
+  val_loss: 0.220843
+  loss: 0.225785
+  val_loss_pure: 0.205242
+  loss_pure: 0.211210
+  val_reg: 0.015601
+  reg: 0.014575
   lr: 0.000700
 CHECKPOINT: Full-Model Epoch 5 Before on_epoch_end | Hash=e96f402e Next=0.60183904
 CHECKPOINT: Full-Model Epoch 5 After on_epoch_end | Hash=e96f402e Next=0.01486805
 
 Full Model - Epoch 6:
-  val_loss: 0.272406
-  loss: 0.237763
-  val_loss_pure: 0.259703
-  loss_pure: 0.224157
-  val_reg: 0.012703
-  reg: 0.013606
+  val_loss: 0.199076
+  loss: 0.212771
+  val_loss_pure: 0.185192
+  loss_pure: 0.198676
+  val_reg: 0.013884
+  reg: 0.014096
   lr: 0.000700
 CHECKPOINT: Full-Model Epoch 6 Before on_epoch_end | Hash=e96f402e Next=0.01486805
 CHECKPOINT: Full-Model Epoch 6 After on_epoch_end | Hash=e96f402e Next=0.22136584
 
 Full Model - Epoch 7:
-  val_loss: 0.207796
-  loss: 0.226151
-  val_loss_pure: 0.194566
-  loss_pure: 0.213035
-  val_reg: 0.013229
-  reg: 0.013116
+  val_loss: 0.233992
+  loss: 0.199697
+  val_loss_pure: 0.220858
+  loss_pure: 0.185803
+  val_reg: 0.013135
+  reg: 0.013894
   lr: 0.000700
 CHECKPOINT: Full-Model Epoch 7 Before on_epoch_end | Hash=e96f402e Next=0.22136584
 CHECKPOINT: Full-Model Epoch 7 After on_epoch_end | Hash=e96f402e Next=0.76799243
 
 Full Model - Epoch 8:
-  val_loss: 0.216918
-  loss: 0.205194
-  val_loss_pure: 0.203945
-  loss_pure: 0.192527
-  val_reg: 0.012974
-  reg: 0.012667
+  val_loss: 0.237243
+  loss: 0.232210
+  val_loss_pure: 0.223964
+  loss_pure: 0.219347
+  val_reg: 0.013279
+  reg: 0.012863
   lr: 0.000700
 CHECKPOINT: Full-Model Epoch 8 Before on_epoch_end | Hash=e96f402e Next=0.76799243
 CHECKPOINT: Full-Model Epoch 8 After on_epoch_end | Hash=e38abf4a Next=0.47571105
 
 Full Model - Epoch 9:
-  val_loss: 0.192861
-  loss: 0.202961
-  val_loss_pure: 0.180532
-  loss_pure: 0.190832
-  val_reg: 0.012329
-  reg: 0.012129
+  val_loss: 0.187316
+  loss: 0.219906
+  val_loss_pure: 0.175282
+  loss_pure: 0.207519
+  val_reg: 0.012034
+  reg: 0.012387
   lr: 0.000700
 CHECKPOINT: Full-Model Epoch 9 Before on_epoch_end | Hash=e38abf4a Next=0.47571105
 CHECKPOINT: Full-Model Epoch 9 After on_epoch_end | Hash=e38abf4a Next=0.69754724
 
 Full Model - Epoch 10:
-  val_loss: 0.167959
-  loss: 0.201195
-  val_loss_pure: 0.156831
-  loss_pure: 0.189507
-  val_reg: 0.011128
-  reg: 0.011688
+  val_loss: 0.234456
+  loss: 0.198317
+  val_loss_pure: 0.223906
+  loss_pure: 0.186293
+  val_reg: 0.010549
+  reg: 0.012024
   lr: 0.000700
 CHECKPOINT: Full-Model Epoch 10 Before on_epoch_end | Hash=e38abf4a Next=0.69754724
 CHECKPOINT: Full-Model Epoch 10 After on_epoch_end | Hash=e38abf4a Next=0.33340171
 
 Full Model - Epoch 11:
-  val_loss: 0.174259
-  loss: 0.182851
-  val_loss_pure: 0.162841
-  loss_pure: 0.171476
-  val_reg: 0.011418
-  reg: 0.011375
+  val_loss: 0.209219
+  loss: 0.205239
+  val_loss_pure: 0.198010
+  loss_pure: 0.193634
+  val_reg: 0.011209
+  reg: 0.011605
   lr: 0.000700
 CHECKPOINT: Full-Model Epoch 11 Before on_epoch_end | Hash=e38abf4a Next=0.33340171
 CHECKPOINT: Full-Model Epoch 11 After on_epoch_end | Hash=e38abf4a Next=0.70391761
 
 Full Model - Epoch 12:
-  val_loss: 0.175030
-  loss: 0.148883
-  val_loss_pure: 0.164132
-  loss_pure: 0.137441
-  val_reg: 0.010898
-  reg: 0.011442
+  val_loss: 0.177129
+  loss: 0.162039
+  val_loss_pure: 0.165789
+  loss_pure: 0.150470
+  val_reg: 0.011341
+  reg: 0.011569
   lr: 0.000700
 CHECKPOINT: Full-Model Epoch 12 Before on_epoch_end | Hash=e38abf4a Next=0.70391761
 CHECKPOINT: Full-Model Epoch 12 After on_epoch_end | Hash=b822a3f8 Next=0.39883694
 
 Full Model - Epoch 13:
-  val_loss: 0.167096
-  loss: 0.165424
-  val_loss_pure: 0.156072
-  loss_pure: 0.154429
-  val_reg: 0.011025
-  reg: 0.010994
+  val_loss: 0.175001
+  loss: 0.169856
+  val_loss_pure: 0.163671
+  loss_pure: 0.158556
+  val_reg: 0.011331
+  reg: 0.011300
   lr: 0.000700
 CHECKPOINT: Full-Model Epoch 13 Before on_epoch_end | Hash=b822a3f8 Next=0.39883694
 CHECKPOINT: Full-Model Epoch 13 After on_epoch_end | Hash=b822a3f8 Next=0.90937933
 
 Full Model - Epoch 14:
-  val_loss: 0.154134
-  loss: 0.154422
-  val_loss_pure: 0.143292
-  loss_pure: 0.143516
-  val_reg: 0.010842
-  reg: 0.010906
+  val_loss: 0.193421
+  loss: 0.158302
+  val_loss_pure: 0.181906
+  loss_pure: 0.147089
+  val_reg: 0.011515
+  reg: 0.011213
   lr: 0.000700
 CHECKPOINT: Full-Model Epoch 14 Before on_epoch_end | Hash=b822a3f8 Next=0.90937933
 CHECKPOINT: Full-Model Epoch 14 After on_epoch_end | Hash=b822a3f8 Next=0.07607979
 
 Full Model - Epoch 15:
-  val_loss: 0.181982
-  loss: 0.172085
-  val_loss_pure: 0.171617
-  loss_pure: 0.161538
-  val_reg: 0.010364
-  reg: 0.010546
+  val_loss: 0.177276
+  loss: 0.171864
+  val_loss_pure: 0.166633
+  loss_pure: 0.161055
+  val_reg: 0.010643
+  reg: 0.010809
   lr: 0.000700
 CHECKPOINT: Full-Model Epoch 15 Before on_epoch_end | Hash=b822a3f8 Next=0.07607979
 CHECKPOINT: Full-Model Epoch 15 After on_epoch_end | Hash=b822a3f8 Next=0.12557942
 
 Full Model - Epoch 16:
-  val_loss: 0.197557
-  loss: 0.170055
-  val_loss_pure: 0.187521
-  loss_pure: 0.159669
-  val_reg: 0.010036
-  reg: 0.010385
+  val_loss: 0.168740
+  loss: 0.158356
+  val_loss_pure: 0.158004
+  loss_pure: 0.147545
+  val_reg: 0.010735
+  reg: 0.010811
   lr: 0.000700
 CHECKPOINT: Full-Model Epoch 16 Before on_epoch_end | Hash=b822a3f8 Next=0.12557942
 CHECKPOINT: Full-Model Epoch 16 After on_epoch_end | Hash=6e3bca21 Next=0.09862664
 
 Full Model - Epoch 17:
-  val_loss: 0.196867
-  loss: 0.185222
-  val_loss_pure: 0.187016
-  loss_pure: 0.175076
-  val_reg: 0.009851
-  reg: 0.010146
+  val_loss: 0.177764
+  loss: 0.173312
+  val_loss_pure: 0.167119
+  loss_pure: 0.162829
+  val_reg: 0.010645
+  reg: 0.010483
   lr: 0.000700
 CHECKPOINT: Full-Model Epoch 17 Before on_epoch_end | Hash=6e3bca21 Next=0.09862664
 CHECKPOINT: Full-Model Epoch 17 After on_epoch_end | Hash=6e3bca21 Next=0.48758902
 
 Full Model - Epoch 18:
-  val_loss: 0.195961
-  loss: 0.172345
-  val_loss_pure: 0.186044
-  loss_pure: 0.162186
-  val_reg: 0.009917
-  reg: 0.010159
+  val_loss: 0.190069
+  loss: 0.163567
+  val_loss_pure: 0.179882
+  loss_pure: 0.153109
+  val_reg: 0.010187
+  reg: 0.010458
   lr: 0.000700
 CHECKPOINT: Full-Model Epoch 18 Before on_epoch_end | Hash=6e3bca21 Next=0.48758902
 CHECKPOINT: Full-Model Epoch 18 After on_epoch_end | Hash=6e3bca21 Next=0.82693197
 
 Full Model - Epoch 19:
-  val_loss: 0.184865
-  loss: 0.186371
-  val_loss_pure: 0.174394
-  loss_pure: 0.176276
-  val_reg: 0.010470
-  reg: 0.010095
+  val_loss: 0.170937
+  loss: 0.183103
+  val_loss_pure: 0.160654
+  loss_pure: 0.172976
+  val_reg: 0.010283
+  reg: 0.010127
   lr: 0.000700
 CHECKPOINT: Full-Model Epoch 19 Before on_epoch_end | Hash=6e3bca21 Next=0.82693197
 CHECKPOINT: Full-Model Epoch 19 After on_epoch_end | Hash=6e3bca21 Next=0.97751462
 
 Full Model - Epoch 20:
-  val_loss: 0.162491
-  loss: 0.161405
-  val_loss_pure: 0.152216
-  loss_pure: 0.151251
-  val_reg: 0.010275
-  reg: 0.010153
+  val_loss: 0.156957
+  loss: 0.152367
+  val_loss_pure: 0.146660
+  loss_pure: 0.142078
+  val_reg: 0.010297
+  reg: 0.010288
   lr: 0.000700
 CHECKPOINT: Full-Model Epoch 20 Before on_epoch_end | Hash=6e3bca21 Next=0.97751462
 CHECKPOINT: Full-Model Epoch 20 After on_epoch_end | Hash=04d4534f Next=0.20670676
 
 Full Model - Epoch 21:
-  val_loss: 0.172464
-  loss: 0.151997
-  val_loss_pure: 0.162285
-  loss_pure: 0.141811
-  val_reg: 0.010179
-  reg: 0.010187
+  val_loss: 0.171580
+  loss: 0.148790
+  val_loss_pure: 0.161343
+  loss_pure: 0.138526
+  val_reg: 0.010237
+  reg: 0.010264
   lr: 0.000700
 CHECKPOINT: Full-Model Epoch 21 Before on_epoch_end | Hash=04d4534f Next=0.20670676
 CHECKPOINT: Full-Model Epoch 21 After on_epoch_end | Hash=04d4534f Next=0.85841649
 
 Full Model - Epoch 22:
-  val_loss: 0.159512
-  loss: 0.164326
-  val_loss_pure: 0.149293
-  loss_pure: 0.154213
-  val_reg: 0.010219
-  reg: 0.010114
-  lr: 0.000210
+  val_loss: 0.172312
+  loss: 0.171911
+  val_loss_pure: 0.162034
+  loss_pure: 0.161841
+  val_reg: 0.010278
+  reg: 0.010070
+  lr: 0.000700
 CHECKPOINT: Full-Model Epoch 22 Before on_epoch_end | Hash=04d4534f Next=0.85841649
 CHECKPOINT: Full-Model Epoch 22 After on_epoch_end | Hash=04d4534f Next=0.96930372
 
 Full Model - Epoch 23:
-  val_loss: 0.162003
-  loss: 0.154649
-  val_loss_pure: 0.151838
-  loss_pure: 0.144476
-  val_reg: 0.010164
-  reg: 0.010173
-  lr: 0.000210
+  val_loss: 0.168777
+  loss: 0.162067
+  val_loss_pure: 0.158690
+  loss_pure: 0.151953
+  val_reg: 0.010088
+  reg: 0.010114
+  lr: 0.000700
 CHECKPOINT: Full-Model Epoch 23 Before on_epoch_end | Hash=04d4534f Next=0.96930372
 CHECKPOINT: Full-Model Epoch 23 After on_epoch_end | Hash=04d4534f Next=0.03989630
 
 Full Model - Epoch 24:
-  val_loss: 0.147963
-  loss: 0.152866
-  val_loss_pure: 0.137695
-  loss_pure: 0.142693
-  val_reg: 0.010268
-  reg: 0.010173
-  lr: 0.000210
+  val_loss: 0.163562
+  loss: 0.163019
+  val_loss_pure: 0.153642
+  loss_pure: 0.152950
+  val_reg: 0.009920
+  reg: 0.010068
+  lr: 0.000700
 CHECKPOINT: Full-Model Epoch 24 Before on_epoch_end | Hash=04d4534f Next=0.03989630
 CHECKPOINT: Full-Model Epoch 24 After on_epoch_end | Hash=52219b23 Next=0.83300122
 
 Full Model - Epoch 25:
-  val_loss: 0.163910
-  loss: 0.149576
-  val_loss_pure: 0.153774
-  loss_pure: 0.139383
-  val_reg: 0.010136
-  reg: 0.010193
-  lr: 0.000210
+  val_loss: 0.165736
+  loss: 0.158805
+  val_loss_pure: 0.155696
+  loss_pure: 0.148771
+  val_reg: 0.010040
+  reg: 0.010034
+  lr: 0.000700
 CHECKPOINT: Full-Model Epoch 25 Before on_epoch_end | Hash=52219b23 Next=0.83300122
 CHECKPOINT: Full-Model Epoch 25 After on_epoch_end | Hash=52219b23 Next=0.44231555
 
 Full Model - Epoch 26:
-  val_loss: 0.163275
-  loss: 0.142649
-  val_loss_pure: 0.153167
-  loss_pure: 0.132416
-  val_reg: 0.010108
-  reg: 0.010233
-  lr: 0.000210
+  val_loss: 0.173738
+  loss: 0.149900
+  val_loss_pure: 0.163838
+  loss_pure: 0.139792
+  val_reg: 0.009901
+  reg: 0.010108
+  lr: 0.000700
 CHECKPOINT: Full-Model Epoch 26 Before on_epoch_end | Hash=52219b23 Next=0.44231555
 CHECKPOINT: Full-Model Epoch 26 After on_epoch_end | Hash=52219b23 Next=0.03856481
 
 Full Model - Epoch 27:
-  val_loss: 0.150597
-  loss: 0.144351
-  val_loss_pure: 0.140401
-  loss_pure: 0.134142
-  val_reg: 0.010196
-  reg: 0.010209
-  lr: 0.000210
+  val_loss: 0.167612
+  loss: 0.161035
+  val_loss_pure: 0.157455
+  loss_pure: 0.151114
+  val_reg: 0.010157
+  reg: 0.009921
+  lr: 0.000700
 CHECKPOINT: Full-Model Epoch 27 Before on_epoch_end | Hash=52219b23 Next=0.03856481
 CHECKPOINT: Full-Model Epoch 27 After on_epoch_end | Hash=52219b23 Next=0.72604995
 
 Full Model - Epoch 28:
-  val_loss: 0.176250
-  loss: 0.152488
-  val_loss_pure: 0.166166
-  loss_pure: 0.142336
-  val_reg: 0.010084
-  reg: 0.010152
+  val_loss: 0.171518
+  loss: 0.153071
+  val_loss_pure: 0.161596
+  loss_pure: 0.143116
+  val_reg: 0.009922
+  reg: 0.009955
   lr: 0.000210
 CHECKPOINT: Full-Model Epoch 28 Before on_epoch_end | Hash=52219b23 Next=0.72604995
 CHECKPOINT: Full-Model Epoch 28 After on_epoch_end | Hash=9585ba26 Next=0.96649565
 
 Full Model - Epoch 29:
-  val_loss: 0.146142
-  loss: 0.147542
-  val_loss_pure: 0.135905
-  loss_pure: 0.137395
-  val_reg: 0.010237
-  reg: 0.010147
+  val_loss: 0.145266
+  loss: 0.145092
+  val_loss_pure: 0.135161
+  loss_pure: 0.135062
+  val_reg: 0.010104
+  reg: 0.010029
   lr: 0.000210
 CHECKPOINT: Full-Model Epoch 29 Before on_epoch_end | Hash=9585ba26 Next=0.96649565
 CHECKPOINT: Full-Model Epoch 29 After on_epoch_end | Hash=9585ba26 Next=0.36432773
 
 Full Model - Epoch 30:
-  val_loss: 0.156481
-  loss: 0.152501
-  val_loss_pure: 0.146269
-  loss_pure: 0.142393
-  val_reg: 0.010212
-  reg: 0.010108
+  val_loss: 0.154285
+  loss: 0.149791
+  val_loss_pure: 0.144154
+  loss_pure: 0.139771
+  val_reg: 0.010131
+  reg: 0.010020
   lr: 0.000210
 CHECKPOINT: Full-Model Epoch 30 Before on_epoch_end | Hash=9585ba26 Next=0.36432773
 CHECKPOINT: Full-Model Epoch 30 After on_epoch_end | Hash=9585ba26 Next=0.78689166
 
 Full Model - Epoch 31:
-  val_loss: 0.164459
-  loss: 0.141568
-  val_loss_pure: 0.154369
-  loss_pure: 0.131418
-  val_reg: 0.010090
-  reg: 0.010149
+  val_loss: 0.163006
+  loss: 0.138971
+  val_loss_pure: 0.152959
+  loss_pure: 0.128892
+  val_reg: 0.010047
+  reg: 0.010079
   lr: 0.000210
 CHECKPOINT: Full-Model Epoch 31 Before on_epoch_end | Hash=9585ba26 Next=0.78689166
 CHECKPOINT: Full-Model Epoch 31 After on_epoch_end | Hash=9585ba26 Next=0.34285506
 
 Full Model - Epoch 32:
-  val_loss: 0.162329
-  loss: 0.155508
-  val_loss_pure: 0.152214
-  loss_pure: 0.145457
-  val_reg: 0.010115
-  reg: 0.010051
+  val_loss: 0.160411
+  loss: 0.151789
+  val_loss_pure: 0.150385
+  loss_pure: 0.141779
+  val_reg: 0.010026
+  reg: 0.010010
   lr: 0.000210
 CHECKPOINT: Full-Model Epoch 32 Before on_epoch_end | Hash=9585ba26 Next=0.34285506
 CHECKPOINT: Full-Model Epoch 32 After on_epoch_end | Hash=b7a90a4a Next=0.73924511
 
 Full Model - Epoch 33:
-  val_loss: 0.141143
-  loss: 0.144860
-  val_loss_pure: 0.130911
-  loss_pure: 0.134759
-  val_reg: 0.010233
-  reg: 0.010101
+  val_loss: 0.139134
+  loss: 0.142052
+  val_loss_pure: 0.128946
+  loss_pure: 0.132011
+  val_reg: 0.010188
+  reg: 0.010041
   lr: 0.000210
 CHECKPOINT: Full-Model Epoch 33 Before on_epoch_end | Hash=b7a90a4a Next=0.73924511
 CHECKPOINT: Full-Model Epoch 33 After on_epoch_end | Hash=b7a90a4a Next=0.60248248
 
 Full Model - Epoch 34:
-  val_loss: 0.157626
-  loss: 0.138512
-  val_loss_pure: 0.147510
-  loss_pure: 0.128394
-  val_reg: 0.010116
-  reg: 0.010119
+  val_loss: 0.155452
+  loss: 0.136278
+  val_loss_pure: 0.145399
+  loss_pure: 0.126215
+  val_reg: 0.010053
+  reg: 0.010064
   lr: 0.000210
 CHECKPOINT: Full-Model Epoch 34 Before on_epoch_end | Hash=b7a90a4a Next=0.60248248
 CHECKPOINT: Full-Model Epoch 34 After on_epoch_end | Hash=b7a90a4a Next=0.27466501
 
 Full Model - Epoch 35:
-  val_loss: 0.166924
-  loss: 0.152161
-  val_loss_pure: 0.156895
-  loss_pure: 0.142123
-  val_reg: 0.010029
-  reg: 0.010038
+  val_loss: 0.165640
+  loss: 0.149590
+  val_loss_pure: 0.155682
+  loss_pure: 0.139605
+  val_reg: 0.009958
+  reg: 0.009985
   lr: 0.000210
 CHECKPOINT: Full-Model Epoch 35 Before on_epoch_end | Hash=b7a90a4a Next=0.27466501
 CHECKPOINT: Full-Model Epoch 35 After on_epoch_end | Hash=b7a90a4a Next=0.40144606
 
 Full Model - Epoch 36:
-  val_loss: 0.175067
-  loss: 0.140730
-  val_loss_pure: 0.165089
-  loss_pure: 0.130663
-  val_reg: 0.009979
-  reg: 0.010068
+  val_loss: 0.171983
+  loss: 0.137287
+  val_loss_pure: 0.162053
+  loss_pure: 0.127260
+  val_reg: 0.009930
+  reg: 0.010027
   lr: 0.000210
 CHECKPOINT: Full-Model Epoch 36 Before on_epoch_end | Hash=b7a90a4a Next=0.40144606
 CHECKPOINT: Full-Model Epoch 36 After on_epoch_end | Hash=85d55b1f Next=0.02285235
 
 Full Model - Epoch 37:
-  val_loss: 0.163365
-  loss: 0.135875
-  val_loss_pure: 0.153350
-  loss_pure: 0.125798
-  val_reg: 0.010016
-  reg: 0.010077
+  val_loss: 0.161318
+  loss: 0.131996
+  val_loss_pure: 0.151359
+  loss_pure: 0.121959
+  val_reg: 0.009959
+  reg: 0.010037
   lr: 0.000210
 CHECKPOINT: Full-Model Epoch 37 Before on_epoch_end | Hash=85d55b1f Next=0.02285235
 CHECKPOINT: Full-Model Epoch 37 After on_epoch_end | Hash=85d55b1f Next=0.38119400
 
 Full Model - Epoch 38:
-  val_loss: 0.141252
-  loss: 0.129709
-  val_loss_pure: 0.131081
-  loss_pure: 0.119605
-  val_reg: 0.010171
-  reg: 0.010104
+  val_loss: 0.139494
+  loss: 0.126587
+  val_loss_pure: 0.129378
+  loss_pure: 0.116529
+  val_reg: 0.010116
+  reg: 0.010058
   lr: 0.000210
 CHECKPOINT: Full-Model Epoch 38 Before on_epoch_end | Hash=85d55b1f Next=0.38119400
 CHECKPOINT: Full-Model Epoch 38 After on_epoch_end | Hash=85d55b1f Next=0.39637872
 
 Full Model - Epoch 39:
-  val_loss: 0.145783
-  loss: 0.167318
-  val_loss_pure: 0.135748
-  loss_pure: 0.157437
-  val_reg: 0.010035
-  reg: 0.009882
+  val_loss: 0.143837
+  loss: 0.163371
+  val_loss_pure: 0.133805
+  loss_pure: 0.153504
+  val_reg: 0.010031
+  reg: 0.009867
   lr: 0.000210
 CHECKPOINT: Full-Model Epoch 39 Before on_epoch_end | Hash=85d55b1f Next=0.39637872
 CHECKPOINT: Full-Model Epoch 39 After on_epoch_end | Hash=85d55b1f Next=0.50374582
 
 Full Model - Epoch 40:
-  val_loss: 0.146795
-  loss: 0.147002
-  val_loss_pure: 0.136825
-  loss_pure: 0.137059
-  val_reg: 0.009971
-  reg: 0.009942
+  val_loss: 0.137399
+  loss: 0.137855
+  val_loss_pure: 0.127369
+  loss_pure: 0.127873
+  val_reg: 0.010030
+  reg: 0.009982
   lr: 0.000210
 CHECKPOINT: Full-Model Epoch 40 Before on_epoch_end | Hash=85d55b1f Next=0.50374582
 CHECKPOINT: Full-Model Epoch 40 After on_epoch_end | Hash=85d55b1f Next=0.10974054
 
 Full Model - Epoch 41:
-  val_loss: 0.148332
-  loss: 0.142521
-  val_loss_pure: 0.138353
-  loss_pure: 0.132597
-  val_reg: 0.009979
-  reg: 0.009924
-  lr: 0.000063
+  val_loss: 0.148709
+  loss: 0.138984
+  val_loss_pure: 0.138698
+  loss_pure: 0.129044
+  val_reg: 0.010011
+  reg: 0.009940
+  lr: 0.000210
 CHECKPOINT: Full-Model Epoch 41 Before on_epoch_end | Hash=85d55b1f Next=0.10974054
 CHECKPOINT: Full-Model Epoch 41 After on_epoch_end | Hash=ffd49852 Next=0.40566382
 
 Full Model - Epoch 42:
-  val_loss: 0.158699
-  loss: 0.131576
-  val_loss_pure: 0.148740
-  loss_pure: 0.121560
-  val_reg: 0.009959
-  reg: 0.010016
-  lr: 0.000063
+  val_loss: 0.157972
+  loss: 0.131533
+  val_loss_pure: 0.148070
+  loss_pure: 0.121576
+  val_reg: 0.009902
+  reg: 0.009958
+  lr: 0.000210
 CHECKPOINT: Full-Model Epoch 42 Before on_epoch_end | Hash=ffd49852 Next=0.40566382
 CHECKPOINT: Full-Model Epoch 42 After on_epoch_end | Hash=ffd49852 Next=0.02506212
 
 Full Model - Epoch 43:
-  val_loss: 0.164996
-  loss: 0.142901
-  val_loss_pure: 0.155067
-  loss_pure: 0.132944
-  val_reg: 0.009929
-  reg: 0.009957
-  lr: 0.000063
+  val_loss: 0.175781
+  loss: 0.142187
+  val_loss_pure: 0.166017
+  loss_pure: 0.132294
+  val_reg: 0.009764
+  reg: 0.009893
+  lr: 0.000210
 CHECKPOINT: Full-Model Epoch 43 Before on_epoch_end | Hash=ffd49852 Next=0.02506212
 CHECKPOINT: Full-Model Epoch 43 After on_epoch_end | Hash=ffd49852 Next=0.77181778
 
 Full Model - Epoch 44:
-  val_loss: 0.154162
-  loss: 0.127803
-  val_loss_pure: 0.144184
-  loss_pure: 0.117759
-  val_reg: 0.009978
-  reg: 0.010045
-  lr: 0.000063
+  val_loss: 0.157855
+  loss: 0.131989
+  val_loss_pure: 0.147929
+  loss_pure: 0.122077
+  val_reg: 0.009926
+  reg: 0.009912
+  lr: 0.000210
 CHECKPOINT: Full-Model Epoch 44 Before on_epoch_end | Hash=ffd49852 Next=0.77181778
 CHECKPOINT: Full-Model Epoch 44 After on_epoch_end | Hash=f40f8a44 Next=0.66445621
 
 Full Model - Epoch 45:
-  val_loss: 0.152655
-  loss: 0.128707
-  val_loss_pure: 0.142654
-  loss_pure: 0.118668
-  val_reg: 0.010001
-  reg: 0.010039
-  lr: 0.000063
+  val_loss: 0.151726
+  loss: 0.129706
+  val_loss_pure: 0.141870
+  loss_pure: 0.119806
+  val_reg: 0.009856
+  reg: 0.009900
+  lr: 0.000210
 CHECKPOINT: Full-Model Epoch 45 Before on_epoch_end | Hash=f40f8a44 Next=0.66445621
 CHECKPOINT: Full-Model Epoch 45 After on_epoch_end | Hash=f40f8a44 Next=0.34006908
 
 Full Model - Epoch 46:
-  val_loss: 0.144516
-  loss: 0.134895
-  val_loss_pure: 0.134480
-  loss_pure: 0.124897
-  val_reg: 0.010036
-  reg: 0.009998
-  lr: 0.000063
+  val_loss: 0.144980
+  loss: 0.135707
+  val_loss_pure: 0.135090
+  loss_pure: 0.125855
+  val_reg: 0.009891
+  reg: 0.009852
+  lr: 0.000210
 CHECKPOINT: Full-Model Epoch 46 Before on_epoch_end | Hash=f40f8a44 Next=0.34006908
 CHECKPOINT: Full-Model Epoch 46 After on_epoch_end | Hash=f40f8a44 Next=0.80654923
 
 Full Model - Epoch 47:
-  val_loss: 0.147115
-  loss: 0.137863
-  val_loss_pure: 0.137097
-  loss_pure: 0.127876
-  val_reg: 0.010018
-  reg: 0.009987
-  lr: 0.000063
+  val_loss: 0.152441
+  loss: 0.139986
+  val_loss_pure: 0.142732
+  loss_pure: 0.130175
+  val_reg: 0.009709
+  reg: 0.009811
+  lr: 0.000210
 CHECKPOINT: Full-Model Epoch 47 Before on_epoch_end | Hash=f40f8a44 Next=0.80654923
 CHECKPOINT: Full-Model Epoch 47 After on_epoch_end | Hash=f40f8a44 Next=0.06757767
 
 Full Model - Epoch 48:
-  val_loss: 0.158580
-  loss: 0.149504
-  val_loss_pure: 0.148623
-  loss_pure: 0.139581
-  val_reg: 0.009957
-  reg: 0.009922
-  lr: 0.000019
+  val_loss: 0.157368
+  loss: 0.149926
+  val_loss_pure: 0.147554
+  loss_pure: 0.140191
+  val_reg: 0.009814
+  reg: 0.009735
+  lr: 0.000063
 CHECKPOINT: Full-Model Epoch 48 Before on_epoch_end | Hash=f40f8a44 Next=0.06757767
 CHECKPOINT: Full-Model Epoch 48 After on_epoch_end | Hash=8cb21268 Next=0.52227383
 
 Full Model - Epoch 49:
-  val_loss: 0.155559
-  loss: 0.141190
-  val_loss_pure: 0.145570
-  loss_pure: 0.131223
-  val_reg: 0.009989
-  reg: 0.009967
-  lr: 0.000019
+  val_loss: 0.153833
+  loss: 0.138694
+  val_loss_pure: 0.143984
+  loss_pure: 0.128895
+  val_reg: 0.009849
+  reg: 0.009799
+  lr: 0.000063
 CHECKPOINT: Full-Model Epoch 49 Before on_epoch_end | Hash=8cb21268 Next=0.52227383
 CHECKPOINT: Full-Model Epoch 49 After on_epoch_end | Hash=8cb21268 Next=0.18927480
 
 Full Model - Epoch 50:
-  val_loss: 0.140205
-  loss: 0.140418
-  val_loss_pure: 0.130145
-  loss_pure: 0.130452
-  val_reg: 0.010060
-  reg: 0.009966
-  lr: 0.000019
+  val_loss: 0.139600
+  loss: 0.138209
+  val_loss_pure: 0.129685
+  loss_pure: 0.128405
+  val_reg: 0.009915
+  reg: 0.009804
+  lr: 0.000063
 CHECKPOINT: Full-Model Epoch 50 Before on_epoch_end | Hash=8cb21268 Next=0.18927480
 CHECKPOINT: Full-Model Epoch 50 After on_epoch_end | Hash=8cb21268 Next=0.10663986
 
 Full Model - Epoch 51:
-  val_loss: 0.140289
-  loss: 0.124849
-  val_loss_pure: 0.130220
-  loss_pure: 0.114791
-  val_reg: 0.010068
-  reg: 0.010058
-  lr: 0.000019
+  val_loss: 0.138408
+  loss: 0.122296
+  val_loss_pure: 0.128517
+  loss_pure: 0.112409
+  val_reg: 0.009892
+  reg: 0.009887
+  lr: 0.000063
 CHECKPOINT: Full-Model Epoch 51 Before on_epoch_end | Hash=8cb21268 Next=0.10663986
 CHECKPOINT: Full-Model Epoch 51 After on_epoch_end | Hash=8cb21268 Next=0.80801167
 
 Full Model - Epoch 52:
-  val_loss: 0.146410
-  loss: 0.142907
-  val_loss_pure: 0.136381
-  loss_pure: 0.132940
-  val_reg: 0.010029
-  reg: 0.009967
-  lr: 0.000019
+  val_loss: 0.144383
+  loss: 0.139794
+  val_loss_pure: 0.134511
+  loss_pure: 0.129987
+  val_reg: 0.009873
+  reg: 0.009807
+  lr: 0.000063
 CHECKPOINT: Full-Model Epoch 52 Before on_epoch_end | Hash=8cb21268 Next=0.80801167
 CHECKPOINT: Full-Model Epoch 52 After on_epoch_end | Hash=0aa2df8e Next=0.35399752
 
 Full Model - Epoch 53:
-  val_loss: 0.170039
-  loss: 0.143547
-  val_loss_pure: 0.160145
-  loss_pure: 0.133604
-  val_reg: 0.009894
-  reg: 0.009943
-  lr: 0.000019
+  val_loss: 0.168650
+  loss: 0.141202
+  val_loss_pure: 0.158898
+  loss_pure: 0.131409
+  val_reg: 0.009752
+  reg: 0.009794
+  lr: 0.000063
 CHECKPOINT: Full-Model Epoch 53 Before on_epoch_end | Hash=0aa2df8e Next=0.35399752
 CHECKPOINT: Full-Model Epoch 53 After on_epoch_end | Hash=0aa2df8e Next=0.20061249
 
 Full Model - Epoch 54:
-  val_loss: 0.134779
-  loss: 0.129463
-  val_loss_pure: 0.124688
-  loss_pure: 0.119431
-  val_reg: 0.010091
-  reg: 0.010032
-  lr: 0.000019
+  val_loss: 0.132983
+  loss: 0.126407
+  val_loss_pure: 0.123061
+  loss_pure: 0.116543
+  val_reg: 0.009922
+  reg: 0.009864
+  lr: 0.000063
 CHECKPOINT: Full-Model Epoch 54 Before on_epoch_end | Hash=0aa2df8e Next=0.20061249
 CHECKPOINT: Full-Model Epoch 54 After on_epoch_end | Hash=0aa2df8e Next=0.46563922
 
 Full Model - Epoch 55:
-  val_loss: 0.149351
-  loss: 0.129797
-  val_loss_pure: 0.139342
-  loss_pure: 0.119777
-  val_reg: 0.010008
-  reg: 0.010020
-  lr: 0.000019
+  val_loss: 0.147859
+  loss: 0.126550
+  val_loss_pure: 0.138007
+  loss_pure: 0.116698
+  val_reg: 0.009852
+  reg: 0.009853
+  lr: 0.000063
 CHECKPOINT: Full-Model Epoch 55 Before on_epoch_end | Hash=0aa2df8e Next=0.46563922
 CHECKPOINT: Full-Model Epoch 55 After on_epoch_end | Hash=0aa2df8e Next=0.85650359
 
 Full Model - Epoch 56:
-  val_loss: 0.156575
-  loss: 0.128118
-  val_loss_pure: 0.146595
-  loss_pure: 0.118083
-  val_reg: 0.009980
-  reg: 0.010035
-  lr: 0.000019
+  val_loss: 0.154940
+  loss: 0.124848
+  val_loss_pure: 0.145124
+  loss_pure: 0.114988
+  val_reg: 0.009816
+  reg: 0.009860
+  lr: 0.000063
 CHECKPOINT: Full-Model Epoch 56 Before on_epoch_end | Hash=0aa2df8e Next=0.85650359
 CHECKPOINT: Full-Model Epoch 56 After on_epoch_end | Hash=0aa2df8e Next=0.72780719
 
 Full Model - Epoch 57:
-  val_loss: 0.160915
-  loss: 0.128854
-  val_loss_pure: 0.150977
-  loss_pure: 0.118838
-  val_reg: 0.009938
-  reg: 0.010016
-  lr: 0.000019
+  val_loss: 0.159225
+  loss: 0.125417
+  val_loss_pure: 0.149461
+  loss_pure: 0.115580
+  val_reg: 0.009764
+  reg: 0.009837
+  lr: 0.000063
 CHECKPOINT: Full-Model Epoch 57 Before on_epoch_end | Hash=0aa2df8e Next=0.72780719
 CHECKPOINT: Full-Model Epoch 57 After on_epoch_end | Hash=84c092d6 Next=0.95129457
 
 Full Model - Epoch 58:
-  val_loss: 0.149822
-  loss: 0.144543
-  val_loss_pure: 0.139813
-  loss_pure: 0.134593
-  val_reg: 0.010009
-  reg: 0.009949
-  lr: 0.000019
+  val_loss: 0.148822
+  loss: 0.140644
+  val_loss_pure: 0.138978
+  loss_pure: 0.130871
+  val_reg: 0.009844
+  reg: 0.009773
+  lr: 0.000063
 CHECKPOINT: Full-Model Epoch 58 Before on_epoch_end | Hash=84c092d6 Next=0.95129457
 CHECKPOINT: Full-Model Epoch 58 After on_epoch_end | Hash=84c092d6 Next=0.36780554
 
 Full Model - Epoch 59:
-  val_loss: 0.146113
-  loss: 0.149923
-  val_loss_pure: 0.136100
-  loss_pure: 0.140019
-  val_reg: 0.010013
-  reg: 0.009905
-  lr: 0.000019
+  val_loss: 0.144285
+  loss: 0.146935
+  val_loss_pure: 0.134472
+  loss_pure: 0.137199
+  val_reg: 0.009812
+  reg: 0.009736
+  lr: 0.000063
 CHECKPOINT: Full-Model Epoch 59 Before on_epoch_end | Hash=84c092d6 Next=0.36780554
 CHECKPOINT: Full-Model Epoch 59 After on_epoch_end | Hash=84c092d6 Next=0.34551072
 
 Full Model - Epoch 60:
-  val_loss: 0.154541
-  loss: 0.137603
-  val_loss_pure: 0.144570
-  loss_pure: 0.127638
-  val_reg: 0.009972
-  reg: 0.009965
-  lr: 0.000019
+  val_loss: 0.152601
+  loss: 0.133877
+  val_loss_pure: 0.142803
+  loss_pure: 0.124098
+  val_reg: 0.009798
+  reg: 0.009779
+  lr: 0.000063
 CHECKPOINT: Full-Model Epoch 60 Before on_epoch_end | Hash=84c092d6 Next=0.34551072
 CHECKPOINT: Full-Model Epoch 60 After on_epoch_end | Hash=84c092d6 Next=0.74355315
 
 Full Model - Epoch 61:
-  val_loss: 0.161754
-  loss: 0.139903
-  val_loss_pure: 0.151829
-  loss_pure: 0.129949
-  val_reg: 0.009925
-  reg: 0.009954
-  lr: 0.000019
+  val_loss: 0.160696
+  loss: 0.138345
+  val_loss_pure: 0.150961
+  loss_pure: 0.128585
+  val_reg: 0.009735
+  reg: 0.009759
+  lr: 0.000063
 CHECKPOINT: Full-Model Epoch 61 Before on_epoch_end | Hash=84c092d6 Next=0.74355315
 CHECKPOINT: Full-Model Epoch 61 After on_epoch_end | Hash=0ea5bc15 Next=0.33284945
 
 Full Model - Epoch 62:
-  val_loss: 0.143218
-  loss: 0.156291
-  val_loss_pure: 0.133187
-  loss_pure: 0.146425
-  val_reg: 0.010031
-  reg: 0.009866
-  lr: 0.000006
+  val_loss: 0.141586
+  loss: 0.153502
+  val_loss_pure: 0.131764
+  loss_pure: 0.143825
+  val_reg: 0.009822
+  reg: 0.009677
+  lr: 0.000019
 CHECKPOINT: Full-Model Epoch 62 Before on_epoch_end | Hash=0ea5bc15 Next=0.33284945
 CHECKPOINT: Full-Model Epoch 62 After on_epoch_end | Hash=0ea5bc15 Next=0.75911609
 
 Full Model - Epoch 63:
-  val_loss: 0.153643
-  loss: 0.133297
-  val_loss_pure: 0.143667
-  loss_pure: 0.123315
-  val_reg: 0.009976
-  reg: 0.009982
-  lr: 0.000006
+  val_loss: 0.151600
+  loss: 0.129428
+  val_loss_pure: 0.141822
+  loss_pure: 0.119649
+  val_reg: 0.009778
+  reg: 0.009778
+  lr: 0.000019
 CHECKPOINT: Full-Model Epoch 63 Before on_epoch_end | Hash=0ea5bc15 Next=0.75911609
 CHECKPOINT: Full-Model Epoch 63 After on_epoch_end | Hash=0ea5bc15 Next=0.47148043
 
 Full Model - Epoch 64:
-  val_loss: 0.143745
-  loss: 0.138549
-  val_loss_pure: 0.133718
-  loss_pure: 0.128594
-  val_reg: 0.010027
-  reg: 0.009955
-  lr: 0.000006
+  val_loss: 0.141904
+  loss: 0.134669
+  val_loss_pure: 0.132089
+  loss_pure: 0.124915
+  val_reg: 0.009815
+  reg: 0.009754
+  lr: 0.000019
 CHECKPOINT: Full-Model Epoch 64 Before on_epoch_end | Hash=0ea5bc15 Next=0.47148043
 CHECKPOINT: Full-Model Epoch 64 After on_epoch_end | Hash=0ea5bc15 Next=0.88511005
 
 Full Model - Epoch 65:
-  val_loss: 0.164692
-  loss: 0.140658
-  val_loss_pure: 0.154782
-  loss_pure: 0.130719
-  val_reg: 0.009910
-  reg: 0.009940
-  lr: 0.000006
+  val_loss: 0.162006
+  loss: 0.136306
+  val_loss_pure: 0.152298
+  loss_pure: 0.126568
+  val_reg: 0.009708
+  reg: 0.009738
+  lr: 0.000019
 CHECKPOINT: Full-Model Epoch 65 Before on_epoch_end | Hash=0ea5bc15 Next=0.88511005
 CHECKPOINT: Full-Model Epoch 65 After on_epoch_end | Hash=1e24a5c7 Next=0.28587937
 
 Full Model - Epoch 66:
-  val_loss: 0.155262
-  loss: 0.122838
-  val_loss_pure: 0.145299
-  loss_pure: 0.112788
-  val_reg: 0.009963
-  reg: 0.010050
-  lr: 0.000006
+  val_loss: 0.153301
+  loss: 0.118554
+  val_loss_pure: 0.143539
+  loss_pure: 0.108718
+  val_reg: 0.009762
+  reg: 0.009836
+  lr: 0.000019
 CHECKPOINT: Full-Model Epoch 66 Before on_epoch_end | Hash=1e24a5c7 Next=0.28587937
 CHECKPOINT: Full-Model Epoch 66 After on_epoch_end | Hash=1e24a5c7 Next=0.43548707
 
 Full Model - Epoch 67:
-  val_loss: 0.143189
-  loss: 0.145825
-  val_loss_pure: 0.133149
-  loss_pure: 0.135910
-  val_reg: 0.010040
-  reg: 0.009915
-  lr: 0.000006
+  val_loss: 0.140737
+  loss: 0.140721
+  val_loss_pure: 0.130897
+  loss_pure: 0.131006
+  val_reg: 0.009841
+  reg: 0.009715
+  lr: 0.000019
 CHECKPOINT: Full-Model Epoch 67 Before on_epoch_end | Hash=1e24a5c7 Next=0.43548707
 CHECKPOINT: Full-Model Epoch 67 After on_epoch_end | Hash=1e24a5c7 Next=0.58142795
 
 Full Model - Epoch 68:
-  val_loss: 0.148573
-  loss: 0.128496
-  val_loss_pure: 0.138580
-  loss_pure: 0.118483
-  val_reg: 0.009993
-  reg: 0.010014
-  lr: 0.000006
+  val_loss: 0.146341
+  loss: 0.123925
+  val_loss_pure: 0.136548
+  loss_pure: 0.114125
+  val_reg: 0.009793
+  reg: 0.009800
+  lr: 0.000019
 CHECKPOINT: Full-Model Epoch 68 Before on_epoch_end | Hash=1e24a5c7 Next=0.58142795
 CHECKPOINT: Full-Model Epoch 68 After on_epoch_end | Hash=1e24a5c7 Next=0.96692798
 
 Full Model - Epoch 69:
-  val_loss: 0.146342
-  loss: 0.147226
-  val_loss_pure: 0.136334
-  loss_pure: 0.137311
-  val_reg: 0.010007
-  reg: 0.009915
-  lr: 0.000002
+  val_loss: 0.144260
+  loss: 0.141740
+  val_loss_pure: 0.134455
+  loss_pure: 0.132016
+  val_reg: 0.009804
+  reg: 0.009724
+  lr: 0.000006
 CHECKPOINT: Full-Model Epoch 69 Before on_epoch_end | Hash=1e24a5c7 Next=0.96692798
 CHECKPOINT: Full-Model Epoch 69 After on_epoch_end | Hash=bcc9391f Next=0.49175055
 
 Full Model - Epoch 70:
-  val_loss: 0.153293
-  loss: 0.136510
-  val_loss_pure: 0.143319
-  loss_pure: 0.126547
-  val_reg: 0.009974
-  reg: 0.009963
-  lr: 0.000002
+  val_loss: 0.150477
+  loss: 0.131463
+  val_loss_pure: 0.140694
+  loss_pure: 0.121700
+  val_reg: 0.009782
+  reg: 0.009763
+  lr: 0.000006
 CHECKPOINT: Full-Model Epoch 70 Before on_epoch_end | Hash=bcc9391f Next=0.49175055
 CHECKPOINT: Full-Model Epoch 70 After on_epoch_end | Hash=bcc9391f Next=0.64026076
 
 Full Model - Epoch 71:
-  val_loss: 0.143924
-  loss: 0.149201
-  val_loss_pure: 0.133902
-  loss_pure: 0.139306
-  val_reg: 0.010022
-  reg: 0.009895
-  lr: 0.000002
+  val_loss: 0.141413
+  loss: 0.143558
+  val_loss_pure: 0.131593
+  loss_pure: 0.133853
+  val_reg: 0.009820
+  reg: 0.009705
+  lr: 0.000006
 CHECKPOINT: Full-Model Epoch 71 Before on_epoch_end | Hash=bcc9391f Next=0.64026076
 CHECKPOINT: Full-Model Epoch 71 After on_epoch_end | Hash=bcc9391f Next=0.76854428
 
 Full Model - Epoch 72:
-  val_loss: 0.163087
-  loss: 0.146312
-  val_loss_pure: 0.153172
-  loss_pure: 0.136409
-  val_reg: 0.009915
-  reg: 0.009903
-  lr: 0.000002
+  val_loss: 0.159146
+  loss: 0.140908
+  val_loss_pure: 0.149420
+  loss_pure: 0.131197
+  val_reg: 0.009726
+  reg: 0.009712
+  lr: 0.000006
 CHECKPOINT: Full-Model Epoch 72 Before on_epoch_end | Hash=bcc9391f Next=0.76854428
 CHECKPOINT: Full-Model Epoch 72 After on_epoch_end | Hash=bcc9391f Next=0.60410721
 
 Full Model - Epoch 73:
-  val_loss: 0.142110
-  loss: 0.129046
-  val_loss_pure: 0.132081
-  loss_pure: 0.119039
-  val_reg: 0.010029
-  reg: 0.010006
-  lr: 0.000002
+  val_loss: 0.139703
+  loss: 0.124312
+  val_loss_pure: 0.129882
+  loss_pure: 0.114520
+  val_reg: 0.009820
+  reg: 0.009792
+  lr: 0.000006
 CHECKPOINT: Full-Model Epoch 73 Before on_epoch_end | Hash=bcc9391f Next=0.60410721
 CHECKPOINT: Full-Model Epoch 73 After on_epoch_end | Hash=7075e2b2 Next=0.19254346
 
 Full Model - Epoch 74:
-  val_loss: 0.155149
-  loss: 0.150518
-  val_loss_pure: 0.145191
-  loss_pure: 0.140626
-  val_reg: 0.009958
-  reg: 0.009892
-  lr: 0.000002
+  val_loss: 0.151902
+  loss: 0.144452
+  val_loss_pure: 0.142146
+  loss_pure: 0.134747
+  val_reg: 0.009755
+  reg: 0.009706
+  lr: 0.000006
 CHECKPOINT: Full-Model Epoch 74 Before on_epoch_end | Hash=7075e2b2 Next=0.19254346
 CHECKPOINT: Full-Model Epoch 74 After on_epoch_end | Hash=7075e2b2 Next=0.88363150
 
 Full Model - Epoch 75:
-  val_loss: 0.145117
-  loss: 0.136120
-  val_loss_pure: 0.135095
-  loss_pure: 0.126165
-  val_reg: 0.010022
-  reg: 0.009956
-  lr: 0.000002
+  val_loss: 0.142127
+  loss: 0.130977
+  val_loss_pure: 0.132315
+  loss_pure: 0.121221
+  val_reg: 0.009812
+  reg: 0.009756
+  lr: 0.000006
 CHECKPOINT: Full-Model Epoch 75 Before on_epoch_end | Hash=7075e2b2 Next=0.88363150
 CHECKPOINT: Full-Model Epoch 75 After on_epoch_end | Hash=7075e2b2 Next=0.15851981
 
 Full Model - Epoch 76:
-  val_loss: 0.150568
-  loss: 0.127469
-  val_loss_pure: 0.140584
-  loss_pure: 0.117448
-  val_reg: 0.009984
-  reg: 0.010020
-  lr: 0.000001
+  val_loss: 0.148053
+  loss: 0.122492
+  val_loss_pure: 0.138274
+  loss_pure: 0.112686
+  val_reg: 0.009779
+  reg: 0.009805
+  lr: 0.000002
 CHECKPOINT: Full-Model Epoch 76 Before on_epoch_end | Hash=7075e2b2 Next=0.15851981
 CHECKPOINT: Full-Model Epoch 76 After on_epoch_end | Hash=7075e2b2 Next=0.66535407
 
 Full Model - Epoch 77:
-  val_loss: 0.137260
-  loss: 0.140562
-  val_loss_pure: 0.127202
-  loss_pure: 0.130621
-  val_reg: 0.010058
-  reg: 0.009941
-  lr: 0.000001
+  val_loss: 0.135156
+  loss: 0.134965
+  val_loss_pure: 0.125309
+  loss_pure: 0.125224
+  val_reg: 0.009847
+  reg: 0.009741
+  lr: 0.000002
 CHECKPOINT: Full-Model Epoch 77 Before on_epoch_end | Hash=7075e2b2 Next=0.66535407
 CHECKPOINT: Full-Model Epoch 77 After on_epoch_end | Hash=e7dfab66 Next=0.84798430
 
 Full Model - Epoch 78:
-  val_loss: 0.148525
-  loss: 0.127674
-  val_loss_pure: 0.138531
-  loss_pure: 0.117664
-  val_reg: 0.009994
-  reg: 0.010010
-  lr: 0.000001
+  val_loss: 0.146080
+  loss: 0.122593
+  val_loss_pure: 0.136289
+  loss_pure: 0.112794
+  val_reg: 0.009791
+  reg: 0.009799
+  lr: 0.000002
 CHECKPOINT: Full-Model Epoch 78 Before on_epoch_end | Hash=e7dfab66 Next=0.84798430
 CHECKPOINT: Full-Model Epoch 78 After on_epoch_end | Hash=e7dfab66 Next=0.47351505
 
 Full Model - Epoch 79:
-  val_loss: 0.177526
-  loss: 0.129596
-  val_loss_pure: 0.167685
-  loss_pure: 0.119590
-  val_reg: 0.009841
-  reg: 0.010007
-  lr: 0.000001
+  val_loss: 0.172458
+  loss: 0.124010
+  val_loss_pure: 0.162787
+  loss_pure: 0.114213
+  val_reg: 0.009670
+  reg: 0.009797
+  lr: 0.000002
 CHECKPOINT: Full-Model Epoch 79 Before on_epoch_end | Hash=e7dfab66 Next=0.47351505
 CHECKPOINT: Full-Model Epoch 79 After on_epoch_end | Hash=e7dfab66 Next=0.28780697
 
 Full Model - Epoch 80:
-  val_loss: 0.158374
-  loss: 0.128593
-  val_loss_pure: 0.148432
-  loss_pure: 0.118592
-  val_reg: 0.009942
-  reg: 0.010001
-  lr: 0.000001
+  val_loss: 0.155007
+  loss: 0.123594
+  val_loss_pure: 0.145253
+  loss_pure: 0.113802
+  val_reg: 0.009755
+  reg: 0.009792
+  lr: 0.000002
 CHECKPOINT: Full-Model Epoch 80 Before on_epoch_end | Hash=e7dfab66 Next=0.28780697
 CHECKPOINT: Full-Model Epoch 80 After on_epoch_end | Hash=e7dfab66 Next=0.36092672
 
 Full Model - Epoch 81:
-  val_loss: 0.146637
-  loss: 0.125576
-  val_loss_pure: 0.136630
-  loss_pure: 0.115555
-  val_reg: 0.010007
-  reg: 0.010021
-  lr: 0.000001
+  val_loss: 0.144219
+  loss: 0.120620
+  val_loss_pure: 0.134421
+  loss_pure: 0.110812
+  val_reg: 0.009798
+  reg: 0.009808
+  lr: 0.000002
 CHECKPOINT: Full-Model Epoch 81 Before on_epoch_end | Hash=e7dfab66 Next=0.36092672
 CHECKPOINT: Full-Model Epoch 81 After on_epoch_end | Hash=e7dfab66 Next=0.62066969
 
 Full Model - Epoch 82:
-  val_loss: 0.144574
-  loss: 0.137161
-  val_loss_pure: 0.134563
-  loss_pure: 0.127194
-  val_reg: 0.010011
-  reg: 0.009967
-  lr: 0.000001
+  val_loss: 0.142701
+  loss: 0.131112
+  val_loss_pure: 0.132900
+  loss_pure: 0.121349
+  val_reg: 0.009802
+  reg: 0.009764
+  lr: 0.000002
 CHECKPOINT: Full-Model Epoch 82 Before on_epoch_end | Hash=e7dfab66 Next=0.62066969
 CHECKPOINT: Full-Model Epoch 82 After on_epoch_end | Hash=08b313ff Next=0.67524432
 
 Full Model - Epoch 83:
-  val_loss: 0.153219
-  loss: 0.142726
-  val_loss_pure: 0.143252
-  loss_pure: 0.132795
-  val_reg: 0.009967
-  reg: 0.009931
-  lr: 0.000000
+  val_loss: 0.150131
+  loss: 0.136837
+  val_loss_pure: 0.140360
+  loss_pure: 0.127103
+  val_reg: 0.009772
+  reg: 0.009734
+  lr: 0.000001
 CHECKPOINT: Full-Model Epoch 83 Before on_epoch_end | Hash=08b313ff Next=0.67524432
 CHECKPOINT: Full-Model Epoch 83 After on_epoch_end | Hash=08b313ff Next=0.78468418
 
 Full Model - Epoch 84:
-  val_loss: 0.152649
-  loss: 0.148305
-  val_loss_pure: 0.142679
-  loss_pure: 0.138408
-  val_reg: 0.009970
-  reg: 0.009897
-  lr: 0.000000
+  val_loss: 0.149665
+  loss: 0.142058
+  val_loss_pure: 0.139892
+  loss_pure: 0.132351
+  val_reg: 0.009774
+  reg: 0.009707
+  lr: 0.000001
 CHECKPOINT: Full-Model Epoch 84 Before on_epoch_end | Hash=08b313ff Next=0.78468418
 CHECKPOINT: Full-Model Epoch 84 After on_epoch_end | Hash=08b313ff Next=0.29592554
 
 Full Model - Epoch 85:
-  val_loss: 0.139526
-  loss: 0.134564
-  val_loss_pure: 0.129484
-  loss_pure: 0.124588
-  val_reg: 0.010042
-  reg: 0.009976
-  lr: 0.000000
+  val_loss: 0.137350
+  loss: 0.128913
+  val_loss_pure: 0.127520
+  loss_pure: 0.119140
+  val_reg: 0.009830
+  reg: 0.009773
+  lr: 0.000001
 CHECKPOINT: Full-Model Epoch 85 Before on_epoch_end | Hash=08b313ff Next=0.29592554
 CHECKPOINT: Full-Model Epoch 85 After on_epoch_end | Hash=08b313ff Next=0.61158762
 
 Full Model - Epoch 86:
-  val_loss: 0.145588
-  loss: 0.123605
-  val_loss_pure: 0.135578
-  loss_pure: 0.113576
-  val_reg: 0.010010
-  reg: 0.010029
-  lr: 0.000000
+  val_loss: 0.142800
+  loss: 0.118647
+  val_loss_pure: 0.132994
+  loss_pure: 0.108832
+  val_reg: 0.009806
+  reg: 0.009815
+  lr: 0.000001
 CHECKPOINT: Full-Model Epoch 86 Before on_epoch_end | Hash=08b313ff Next=0.61158762
 CHECKPOINT: Full-Model Epoch 86 After on_epoch_end | Hash=5acf0f80 Next=0.03789084
 
 Full Model - Epoch 87:
-  val_loss: 0.141078
-  loss: 0.142070
-  val_loss_pure: 0.131036
-  loss_pure: 0.132135
-  val_reg: 0.010042
-  reg: 0.009936
-  lr: 0.000000
+  val_loss: 0.138470
+  loss: 0.136005
+  val_loss_pure: 0.128638
+  loss_pure: 0.126266
+  val_reg: 0.009832
+  reg: 0.009739
+  lr: 0.000001
 CHECKPOINT: Full-Model Epoch 87 Before on_epoch_end | Hash=5acf0f80 Next=0.03789084
 CHECKPOINT: Full-Model Epoch 87 After on_epoch_end | Hash=5acf0f80 Next=0.20660588
 
 Full Model - Epoch 88:
-  val_loss: 0.144015
-  loss: 0.142871
-  val_loss_pure: 0.133996
-  loss_pure: 0.132944
-  val_reg: 0.010019
-  reg: 0.009927
-  lr: 0.000000
+  val_loss: 0.142278
+  loss: 0.136783
+  val_loss_pure: 0.132470
+  loss_pure: 0.127052
+  val_reg: 0.009808
+  reg: 0.009731
+  lr: 0.000001
 CHECKPOINT: Full-Model Epoch 88 Before on_epoch_end | Hash=5acf0f80 Next=0.20660588
 CHECKPOINT: Full-Model Epoch 88 After on_epoch_end | Hash=5acf0f80 Next=0.03361729
 
 Full Model - Epoch 89:
-  val_loss: 0.148006
-  loss: 0.134622
-  val_loss_pure: 0.138009
-  loss_pure: 0.124654
-  val_reg: 0.009996
-  reg: 0.009968
-  lr: 0.000000
+  val_loss: 0.145507
+  loss: 0.129334
+  val_loss_pure: 0.135715
+  loss_pure: 0.119571
+  val_reg: 0.009793
+  reg: 0.009763
+  lr: 0.000001
 CHECKPOINT: Full-Model Epoch 89 Before on_epoch_end | Hash=5acf0f80 Next=0.03361729
 CHECKPOINT: Full-Model Epoch 89 After on_epoch_end | Hash=5acf0f80 Next=0.82666237
 
 Full Model - Epoch 90:
-  val_loss: 0.150251
-  loss: 0.134261
-  val_loss_pure: 0.140264
-  loss_pure: 0.124286
-  val_reg: 0.009987
-  reg: 0.009975
+  val_loss: 0.147139
+  loss: 0.128455
+  val_loss_pure: 0.137352
+  loss_pure: 0.118683
+  val_reg: 0.009786
+  reg: 0.009771
   lr: 0.000000
 CHECKPOINT: Full-Model Epoch 90 Before on_epoch_end | Hash=5acf0f80 Next=0.82666237
 CHECKPOINT: Full-Model Epoch 90 After on_epoch_end | Hash=ed8987a6 Next=0.82933575
 
 Full Model - Epoch 91:
-  val_loss: 0.154190
-  loss: 0.136182
-  val_loss_pure: 0.144230
-  loss_pure: 0.126218
-  val_reg: 0.009960
-  reg: 0.009964
+  val_loss: 0.151140
+  loss: 0.131167
+  val_loss_pure: 0.141376
+  loss_pure: 0.121411
+  val_reg: 0.009764
+  reg: 0.009757
   lr: 0.000000
 CHECKPOINT: Full-Model Epoch 91 Before on_epoch_end | Hash=ed8987a6 Next=0.82933575
 CHECKPOINT: Full-Model Epoch 91 After on_epoch_end | Hash=ed8987a6 Next=0.46526894
 
 Full Model - Epoch 92:
-  val_loss: 0.156576
-  loss: 0.152674
-  val_loss_pure: 0.146627
-  loss_pure: 0.142800
-  val_reg: 0.009949
-  reg: 0.009874
+  val_loss: 0.154016
+  loss: 0.146577
+  val_loss_pure: 0.144267
+  loss_pure: 0.136889
+  val_reg: 0.009749
+  reg: 0.009687
   lr: 0.000000
 CHECKPOINT: Full-Model Epoch 92 Before on_epoch_end | Hash=ed8987a6 Next=0.46526894
 CHECKPOINT: Full-Model Epoch 92 After on_epoch_end | Hash=ed8987a6 Next=0.00774309
 
 Full Model - Epoch 93:
-  val_loss: 0.152600
-  loss: 0.153600
-  val_loss_pure: 0.142625
-  loss_pure: 0.143729
-  val_reg: 0.009975
-  reg: 0.009871
+  val_loss: 0.150048
+  loss: 0.146955
+  val_loss_pure: 0.140275
+  loss_pure: 0.137270
+  val_reg: 0.009773
+  reg: 0.009685
   lr: 0.000000
 CHECKPOINT: Full-Model Epoch 93 Before on_epoch_end | Hash=ed8987a6 Next=0.00774309
 CHECKPOINT: Full-Model Epoch 93 After on_epoch_end | Hash=ed8987a6 Next=0.68246512
 
 Full Model - Epoch 94:
-  val_loss: 0.141559
-  loss: 0.131616
-  val_loss_pure: 0.131524
-  loss_pure: 0.121626
-  val_reg: 0.010034
-  reg: 0.009989
+  val_loss: 0.138857
+  loss: 0.126172
+  val_loss_pure: 0.129030
+  loss_pure: 0.116391
+  val_reg: 0.009827
+  reg: 0.009781
   lr: 0.000000
 CHECKPOINT: Full-Model Epoch 94 Before on_epoch_end | Hash=ed8987a6 Next=0.68246512
 CHECKPOINT: Full-Model Epoch 94 After on_epoch_end | Hash=f22c091a Next=0.75990666
 
 Full Model - Epoch 95:
-  val_loss: 0.167122
-  loss: 0.133831
-  val_loss_pure: 0.157226
-  loss_pure: 0.123857
-  val_reg: 0.009896
-  reg: 0.009974
+  val_loss: 0.162842
+  loss: 0.128514
+  val_loss_pure: 0.153129
+  loss_pure: 0.118746
+  val_reg: 0.009713
+  reg: 0.009768
   lr: 0.000000
 CHECKPOINT: Full-Model Epoch 95 Before on_epoch_end | Hash=f22c091a Next=0.75990666
 CHECKPOINT: Full-Model Epoch 95 After on_epoch_end | Hash=f22c091a Next=0.87426072
 
 Full Model - Epoch 96:
-  val_loss: 0.142410
-  loss: 0.123404
-  val_loss_pure: 0.132383
-  loss_pure: 0.113372
-  val_reg: 0.010027
-  reg: 0.010032
+  val_loss: 0.139828
+  loss: 0.118650
+  val_loss_pure: 0.130010
+  loss_pure: 0.108835
+  val_reg: 0.009818
+  reg: 0.009816
   lr: 0.000000
 CHECKPOINT: Full-Model Epoch 96 Before on_epoch_end | Hash=f22c091a Next=0.87426072
 CHECKPOINT: Full-Model Epoch 96 After on_epoch_end | Hash=f22c091a Next=0.05829946
 
 Full Model - Epoch 97:
-  val_loss: 0.148273
-  loss: 0.126181
-  val_loss_pure: 0.138271
-  loss_pure: 0.116169
-  val_reg: 0.010002
-  reg: 0.010013
+  val_loss: 0.145034
+  loss: 0.121006
+  val_loss_pure: 0.135234
+  loss_pure: 0.111206
+  val_reg: 0.009800
+  reg: 0.009800
   lr: 0.000000
 CHECKPOINT: Full-Model Epoch 97 Before on_epoch_end | Hash=f22c091a Next=0.05829946
 CHECKPOINT: Full-Model Epoch 97 After on_epoch_end | Hash=f22c091a Next=0.77517650
 
 Full Model - Epoch 98:
-  val_loss: 0.156618
-  loss: 0.123847
-  val_loss_pure: 0.146675
-  loss_pure: 0.113806
-  val_reg: 0.009944
-  reg: 0.010041
+  val_loss: 0.154078
+  loss: 0.118708
+  val_loss_pure: 0.144332
+  loss_pure: 0.108886
+  val_reg: 0.009746
+  reg: 0.009822
   lr: 0.000000
 CHECKPOINT: Full-Model Epoch 98 Before on_epoch_end | Hash=f22c091a Next=0.77517650
 CHECKPOINT: Full-Model Epoch 98 After on_epoch_end | Hash=bf57ad1f Next=0.73202011
 
 Full Model - Epoch 99:
-  val_loss: 0.172108
-  loss: 0.140254
-  val_loss_pure: 0.162243
-  loss_pure: 0.130314
-  val_reg: 0.009866
-  reg: 0.009940
+  val_loss: 0.167922
+  loss: 0.134536
+  val_loss_pure: 0.158235
+  loss_pure: 0.124796
+  val_reg: 0.009687
+  reg: 0.009740
   lr: 0.000000
 CHECKPOINT: Full-Model Epoch 99 Before on_epoch_end | Hash=bf57ad1f Next=0.73202011
 CHECKPOINT: Full-Model Epoch 99 After on_epoch_end | Hash=bf57ad1f Next=0.58122337
 
 Full Model - Epoch 100:
-  val_loss: 0.149054
-  loss: 0.142232
-  val_loss_pure: 0.139061
-  loss_pure: 0.132299
-  val_reg: 0.009993
-  reg: 0.009933
+  val_loss: 0.146004
+  loss: 0.136253
+  val_loss_pure: 0.136212
+  loss_pure: 0.126516
+  val_reg: 0.009792
+  reg: 0.009736
   lr: 0.000000
 CHECKPOINT: Full-Model Epoch 100 Before on_epoch_end | Hash=bf57ad1f Next=0.58122337
 CHECKPOINT: Full-Model Epoch 100 After on_epoch_end | Hash=bf57ad1f Next=0.88106467

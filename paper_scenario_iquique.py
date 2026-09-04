@@ -7,13 +7,12 @@
 # Research Centre for Geosciences, licensed under the GNU General Public
 # License version 3 (doi:10.5880/GFZ.2.4.2021.003).
 #
-"""Fukushima-style scenario figure for the M8.2 Iquique mainshock (TEAM_pytorch).
+""" scenario figure for the M8.2 Iquique mainshock (TEAM_pytorch).
 
 Renders one row of seven map panels (cutout times t = 0.5, 1, 2, 4, 8, 16,
 25 s after the first network P-arrival), each showing TEAM_pytorch' predicted
 warning-level surface on a 120 x 120 lat/lon grid plus the recording
-stations coloured by their full-trace recorded PGA. Mirrors Figure 6 of
-the original TEAM paper (Münchmeyer et al. 2021).
+stations coloured by their full-trace recorded PGA. 
 
 Usage:
 
@@ -753,7 +752,7 @@ def main():
     thresholds_log = np.log10(np.array(thresholds_g) * 9.81)
     alpha_table = {
         "f1":       [0.90, 0.80, 0.80, 0.90, 0.80],  # F1-optimal, PRE-REBUILD run
-        "f1_timed": [0.90, 0.90, 0.60, 0.30, 0.10],
+        "f1_timed": [0.90, 0.90, 0.60, 0.30, 0.05],
         "teamlike": [0.60, 0.60, 0.50, 0.40, 0.30],  # TEAM Fukushima alphas
     }
     schemes = [s.strip() for s in args.alpha_schemes.split(",")]

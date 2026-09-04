@@ -144,7 +144,8 @@
     "rotation_anchor": [
       -30,
       -71
-    ]
+    ],
+    "rotation_per_wavelength": true
   },
   "training_params": {
     "loss_function": "crps",

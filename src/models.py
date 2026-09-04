@@ -310,6 +310,7 @@ def build_transformer_model(
     downsample=5,
     rotation=None,
     rotation_anchor=None,
+    rotation_per_wavelength=False,
     skip_transformer=False,
     alternative_coords_embedding=False,
     **kwargs,
@@ -444,6 +445,7 @@ def build_transformer_model(
                     borehole=borehole,
                     rotation=rotation,
                     rotation_anchor=rotation_anchor,
+                    rotation_per_wavelength=rotation_per_wavelength,
                 )  # Station coordinates and PGA target coordinates use separate embeddings
                 if n_pga_targets > 0:
                     self.pga_emb = PositionEmbedding(
@@ -452,6 +454,7 @@ def build_transformer_model(
                         borehole=borehole,
                         rotation=rotation,
                         rotation_anchor=rotation_anchor,
+                        rotation_per_wavelength=rotation_per_wavelength,
                     )
                 else:
                     self.pga_emb = None
@@ -1197,6 +1200,7 @@ class PositionEmbedding(nn.Module):
         borehole=False,
         rotation=None,
         rotation_anchor=None,
+        rotation_per_wavelength=False,
         **kwargs,
     ):
         super(PositionEmbedding, self).__init__()
@@ -1205,11 +1209,15 @@ class PositionEmbedding(nn.Module):
         self.borehole = borehole
         self.rotation = rotation
         self.rotation_anchor = rotation_anchor
+        self.rotation_per_wavelength = rotation_per_wavelength
 
         if rotation is not None and rotation_anchor is None:
             raise ValueError(
                 "Rotations in the positional embedding require a rotation anchor"
             )
+
+        if rotation_per_wavelength and rotation_anchor is None:
+            raise ValueError("rotation_per_wavelength requires a rotation anchor")
 
         if rotation is not None:
             c, s = np.cos(rotation), np.sin(rotation)
@@ -1265,6 +1273,30 @@ class PositionEmbedding(nn.Module):
             torch.tensor(self.depth_coeff, dtype=torch.float32), requires_grad=False
         )
 
+        if rotation_per_wavelength:
+            # One orientation per frequency band. Latitude and longitude are
+            # otherwise encoded on the same two axes at every wavelength, so the
+            # ringing from the finite frequency set lines up into a lat/lon grid.
+            # Giving each band its own axes makes that ringing incoherent between
+            # bands instead of additive. lat_dim == lon_dim, so one angle per
+            # band serves both. Golden-angle rather than evenly spaced: band
+            # index is also frequency index, so a linear ramp hands every
+            # high-frequency band an angle near zero, and those are the bands
+            # that produce the visible fine structure.
+            phi = (np.sqrt(5.0) - 1.0) / 2.0
+            angles = np.pi * ((np.arange(lat_dim) * phi) % 1.0)
+            self.band_cos = nn.Parameter(
+                torch.tensor(np.cos(angles), dtype=torch.float32),
+                requires_grad=False,
+            )
+            self.band_sin = nn.Parameter(
+                torch.tensor(np.sin(angles), dtype=torch.float32),
+                requires_grad=False,
+            )
+        else:
+            self.band_cos = None
+            self.band_sin = None
+
         self.original_depth_dim = depth_dim
 
         lat_sin_mask = np.arange(emb_dim) % 5 == 0
@@ -1298,7 +1330,26 @@ class PositionEmbedding(nn.Module):
 
     def call(self, x, mask=None):
         """Follows TEAM's call method"""
-        if self.rotation is not None:
+        if self.rotation_per_wavelength:
+            lat_base = x[:, :, 0]
+            lon_base = x[:, :, 1] * torch.cos(
+                lat_base * np.pi / 180
+            )  # Mercator projection correction
+
+            lat_base = lat_base - self.rotation_anchor[0]
+            anchor_cos = math.cos(math.radians(self.rotation_anchor[0]))
+            lon_base = lon_base - self.rotation_anchor[1] * anchor_cos
+
+            lat_c = lat_base.unsqueeze(-1)
+            lon_c = lon_base.unsqueeze(-1)
+            lat_base = (
+                lat_c * self.band_cos - lon_c * self.band_sin
+            ) * self.lat_coeff
+            lon_base = (
+                lat_c * self.band_sin + lon_c * self.band_cos
+            ) * self.lon_coeff
+            depth_base = x[:, :, 2:3] * self.depth_coeff
+        elif self.rotation is not None:
             lat_base = x[:, :, 0]
             lon_base = x[:, :, 1]
             lon_base = lon_base * torch.cos(

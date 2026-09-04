@@ -174,6 +174,7 @@ class FlexibleFullModel(nn.Module):
             wavelength = config.get("wavelength", [[0.01, 10], [0.01, 10], [0.01, 10]])
             rotation = config.get("rotation", None)
             rotation_anchor = config.get("rotation_anchor", None)
+            rotation_per_wavelength = config.get("rotation_per_wavelength", False)
 
             self.coords_emb = PositionEmbedding(
                 wavelengths=wavelength,
@@ -181,6 +182,7 @@ class FlexibleFullModel(nn.Module):
                 borehole=self.borehole,
                 rotation=rotation,
                 rotation_anchor=rotation_anchor,
+                rotation_per_wavelength=rotation_per_wavelength,
             )
 
             if self.n_pga_targets > 0:
@@ -190,6 +192,7 @@ class FlexibleFullModel(nn.Module):
                     borehole=self.borehole,
                     rotation=rotation,
                     rotation_anchor=rotation_anchor,
+                    rotation_per_wavelength=rotation_per_wavelength,
                 )
             else:
                 self.pga_emb = None
