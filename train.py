@@ -495,6 +495,7 @@ if __name__ == "__main__":
             decimate_events=generator.get("decimate_events", None),
             station_blacklist=generator.get("station_blacklist", None),
             event_blacklist=generator.get("event_blacklist", None),
+            force_train_events=generator.get("force_train_events", None),
         )
         for data_path, generator in zip(training_params["data_path"], generator_params)
     ]
@@ -512,6 +513,7 @@ if __name__ == "__main__":
             decimate_events=generator.get("decimate_events", None),
             station_blacklist=generator.get("station_blacklist", None),
             event_blacklist=generator.get("event_blacklist", None),
+            force_train_events=generator.get("force_train_events", None),
         )
         for data_path, generator in zip(training_params["data_path"], generator_params)
     ]

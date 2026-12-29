@@ -23,6 +23,7 @@ from scipy.stats import norm as sp_norm
 from evaluation_metrics import (
     load_full_trace_pga,
     compute_classification_prec_recall,
+    compute_prec_recall,
     pr_auc,
 )
 
@@ -169,10 +170,13 @@ def _pick_free_corner(xs, ys, w=0.40, h=0.34):
 
 
 def paper_fig4_alt_pr_separated_fulltrace(pred_times_full, pga_exceeded,
-                                           pga_labels, alpha, paper_dir):
+                                           pga_labels, alpha, paper_dir, chosen=None,
+                                           true_times=None):
     """Full-trace variant of paper_fig4_alt_pr_separated.
     """
-    n_levels = pga_exceeded.shape[1]
+    timing = true_times is not None
+    conv = "timing required" if timing else "full-trace"
+    n_levels = true_times.shape[1] if timing else pga_exceeded.shape[1]
     n_alpha = pred_times_full.shape[2]
     colors = _threshold_colors(n_levels)
     a_arr = np.asarray(alpha) if alpha is not None else np.arange(n_alpha)
@@ -182,15 +186,20 @@ def paper_fig4_alt_pr_separated_fulltrace(pred_times_full, pga_exceeded,
     for level in range(n_levels):
         prec, rec, f1s = [], [], []
         for ai in range(n_alpha):
-            p, r, f = compute_classification_prec_recall(pred_times_full, pga_exceeded, level, ai)
+            if timing:
+                p, r, f = compute_prec_recall(pred_times_full, true_times, level, ai)
+            else:
+                p, r, f = compute_classification_prec_recall(pred_times_full, pga_exceeded, level, ai)
             prec.append(p); rec.append(r); f1s.append(f)
-        n_exc = int(np.sum(pga_exceeded[:, level]))
+        n_exc = int(np.sum(~np.isnan(true_times[:, level]))) if timing \
+            else int(np.sum(pga_exceeded[:, level]))
         n_exc_list.append(n_exc)
         if not np.all(np.isnan(f1s)):
-            bi = int(np.nanargmax(f1s))
+            bi = int(np.nanargmax(f1s)) if chosen is None else chosen[level]
             auc = pr_auc(prec, rec)
+            f_b = 0.0 if np.isnan(f1s[bi]) and rec[bi] == 0 else f1s[bi]
             p_best.append(prec[bi]); r_best.append(rec[bi])
-            f1_best.append(f1s[bi]); aucs.append(auc)
+            f1_best.append(f_b); aucs.append(auc)
             best_a.append(float(a_arr[bi]))
         else:
             p_best.append(np.nan); r_best.append(np.nan)
@@ -236,6 +245,21 @@ def paper_fig4_alt_pr_separated_fulltrace(pred_times_full, pga_exceeded,
         else:
             stats = f"n_exc={n_exc}\n(no F1)"
         _cx, _cy, _ha, _va = _pick_free_corner(rec, prec)
+        if not np.isnan(a_star) and np.isnan(prec[bi]):
+            dx, dy = _densify(rec, prec)
+
+            def _hits(c, w=0.60, h=0.20):
+                x0 = c[1] if c[3] == "left" else c[1] - w
+                y0 = c[2] if c[4] == "bottom" else c[2] - h
+                return int(np.sum((dx >= x0) & (dx <= x0 + w) &
+                                  (dy >= y0) & (dy <= y0 + h)))
+
+            note = min((c for c in _CORNERS if c[4] != _va), key=_hits)
+            ax.text(note[1], note[2], "no warnings\nat α*", transform=ax.transAxes,
+                    fontsize=5.5, ha=note[3], va=note[4], color="black",
+                    style="italic",
+                    bbox=dict(boxstyle="round,pad=0.15", fc="white",
+                              ec="none", alpha=0.85))
         ax.text(_cx, _cy, stats, transform=ax.transAxes,
                 fontsize=5.5, va=_va, ha=_ha, color="black",
                 bbox=dict(boxstyle="round,pad=0.2", fc="white",
@@ -255,7 +279,7 @@ def paper_fig4_alt_pr_separated_fulltrace(pred_times_full, pga_exceeded,
         ax.set_xlabel("Recall", fontsize=8.5)
 
     pr_axes[0].text(-0.02, 1.25,
-                    "a)  Precision–recall per threshold (full-trace)",
+                    f"a)  Precision–recall per threshold ({conv})",
                     transform=pr_axes[0].transAxes, fontweight="bold",
                     fontsize=9, va="bottom", ha="left")
     pr_axes[-1].text(1.0, 1.25, "grey arcs: constant F1",
@@ -270,18 +294,20 @@ def paper_fig4_alt_pr_separated_fulltrace(pred_times_full, pga_exceeded,
     axS.set_xticks(x)
     axS.set_xticklabels(pga_labels)
     axS.set_xlabel("PGA threshold", fontsize=8.5)
-    axS.set_ylabel("Score (at F1-optimal α)", fontsize=8.5)
+    which = "F1-optimal α" if chosen is None else "validation-selected α*"
+    axS.set_ylabel(f"Score (at {which})", fontsize=8.5)
     axS.tick_params(axis="both", labelsize=8)
     axS.set_ylim(0, 1.02)
     axS.grid(True, alpha=0.25, linewidth=0.4)
     axS.legend(fontsize=6.5, framealpha=0.92, edgecolor="gray",
                loc="lower left", handlelength=1.2, borderpad=0.25,
                labelspacing=0.25, handletextpad=0.4, ncol=4)
-    axS.text(-0.02, 1.08, "b)  Scores at F1-optimal α (full-trace)",
+    axS.text(-0.02, 1.08, f"b)  Scores at {which} ({conv})",
              transform=axS.transAxes, fontweight="bold",
              fontsize=9, va="bottom", ha="left")
 
-    _save_pdf_png(fig, paper_dir, "fig4_alt_pr_separated_fulltrace")
+    _save_pdf_png(fig, paper_dir, "fig4_alt_pr_separated_timing" if timing
+                  else "fig4_alt_pr_separated_fulltrace")
 
 
 LEADTIME_MIN_N = 15
@@ -373,7 +399,7 @@ def paper_fig5_leadtime(pred_times_full, true_times, pga_labels,
                  bbox=dict(facecolor="white", edgecolor="none",
                            pad=1.5, alpha=0.85))
     axL.axhline(0.5, color="gray", ls=":", lw=0.6, alpha=0.6)
-    axL.set_xlabel("Warning lead time  true − pred  [s]", fontsize=8.5)
+    axL.set_xlabel(r"Warning lead time $T_{\mathrm{lead}}$ [s]", fontsize=8.5)
     axL.set_ylabel("Fraction of warnings with at least this lead time"
                    if at_least else
                    "Fraction of warnings with this lead time or less",
@@ -427,7 +453,7 @@ def paper_fig5_leadtime(pred_times_full, true_times, pga_labels,
     axR.set_xticks(range(1, n_levels + 1))
     axR.set_xticklabels(pga_labels, rotation=30, ha="right")
     axR.set_xlim(0.4, n_levels + 0.6)
-    axR.set_ylabel("Lead time [s]", fontsize=8.5)
+    axR.set_ylabel(r"Lead time $T_{\mathrm{lead}}$ [s]", fontsize=8.5)
     axR.set_xlabel("PGA threshold", fontsize=8.5)
     axR.tick_params(axis="both", labelsize=8)
     axR.grid(True, alpha=0.25, linewidth=0.4, axis="y", which="major")
@@ -1296,7 +1322,7 @@ def make_paper_plots(output_dir, pred_times_full, true_times, mag, pga_labels,
                      lead_times, thresholds, data_path, mag_key,
                      lead_time_indices, pga_levels,
                      forced_event_idx=None, blacklist=None,
-                     dense_preds=None):
+                     dense_preds=None, cls_alphas=None):
     paper_dir = os.path.join(output_dir, "paper")
     os.makedirs(paper_dir, exist_ok=True)
 
@@ -1318,7 +1344,13 @@ def make_paper_plots(output_dir, pred_times_full, true_times, mag, pga_labels,
         if pga_exceeded_paper is not None:
             paper_fig4_alt_pr_separated_fulltrace(pred_times_full,
                                                    pga_exceeded_paper,
-                                                   pga_labels, alpha, paper_dir)
+                                                   pga_labels, alpha, paper_dir,
+                                                   chosen=cls_alphas)
+        print("• Fig 4 (supplement)  PR per threshold, timing required")
+        paper_fig4_alt_pr_separated_fulltrace(
+            pred_times_full, None, pga_labels, alpha, paper_dir,
+            chosen=best_alphas if cls_alphas is not None else None,
+            true_times=true_times)
         print("• Fig 5  Lead-time cumulative curve + spread (both directions)")
         for _at_least in (True,):
             paper_fig5_leadtime(pred_times_full, true_times, pga_labels,

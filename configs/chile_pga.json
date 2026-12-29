@@ -1,6 +1,6 @@
 {
-  "_comment": "Chile PGA model, chronological split holding out 2014. This is the configuration and seed used for the published results.",
-  "seed": 2,
+  "_comment": "Chile PGA model, 2014 leave-year-out split: all 2014 events form the test set. The 2015 Illapel earthquake (event 900001) is assigned to training. This is the configuration and seed used for the published results.",
+  "seed": 4,
   "model": "transformer",
   "ensemble": 1,
   "use_flexible_models": true,
@@ -194,7 +194,10 @@
           0,
           12
         ],
-        "station_blacklist": "configs/blacklist_chile.txt"
+        "station_blacklist": "configs/blacklist_chile.txt",
+        "force_train_events": [
+          "900001"
+        ]
       }
     ]
   }

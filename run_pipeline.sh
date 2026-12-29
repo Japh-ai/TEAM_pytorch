@@ -9,19 +9,19 @@
 # License version 3 (doi:10.5880/GFZ.2.4.2021.003).
 #
 # The full pipeline that produced the published Chile results: train, evaluate,
-# then build the nine paper figures. 
+# then build the paper figures.
 #
 #     bash run_pipeline.sh
 #
-# Comment out the stages you do not want. Stages 2-8 need stage 1's checkpoint
+# Comment out the stages you do not want. Stages 2-11 need stage 1's checkpoint
 # but not stage 1 itself, so the figures can be rebuilt without retraining by
 # commenting out stage 1 alone.
 #
-# A GPU makes stages 1, 2, 4 and 7 much faster but none of them require one. On
+# A GPU makes stages 1, 2, 4, 6 and 9 much faster but none of them require one. On
 # CPU, training is impractical.
 #
 # The settings below reproduce the published run. For another dataset change
-# CONFIG, DATA, SPLIT and MAG_KEY; the event IDs in stages 5-7 are Chile events
+# CONFIG, DATA, SPLIT and MAG_KEY; the event IDs in stages 7-9 are Chile events
 # and would need changing too.
 
 set -e                       # stop at the first failing stage
@@ -37,10 +37,10 @@ MAG_KEY=magnitude
 
 EVAL="$RUN/evaluation/test"
 OUT="$EVAL/metrics/paper"
+ALPHA_CSV="$RUN/evaluation/alpha_validation/alpha_validation.csv"
 
-# Decision levels stored in predictions.pkl. Stage 5 scans exactly these when
-# reporting the F1-optimal operating point, so changing them changes what it
-# can report.
+# Decision levels stored in predictions.pkl. Stage 5 chooses among exactly
+# these, so changing them changes what it can select.
 ALPHAS=0.05,0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9,0.95
 
 
@@ -52,7 +52,7 @@ $PY train.py \
     --use_flexible_models
 
 
-# --- 2. Evaluate ------------------------------------------------------------
+# --- 2. Evaluate on the test set --------------------------------------------
 # Writes predictions.pkl and evaluate.txt into $EVAL.
 $PY evaluate_strict.py \
     --experiment_path "$RUN" \
@@ -74,7 +74,23 @@ $PY patch_predictions_fullcrossings.py \
 PREDS="$EVAL/predictions_fullcrossings.pkl"   # -> "$EVAL/predictions.pkl" if stage 3 is skipped
 
 
-# --- 4. Dense MDN parameters ------------------------------------------------
+# --- 4. Evaluate on the validation set --------------------------------------
+$PY evaluate_strict.py \
+    --experiment_path "$RUN" \
+    --pga --head_times --use_flexible_models \
+    --alpha "$ALPHAS"
+
+
+# --- 5. Decision levels ----------------------------------------------------
+$PY alpha_validation.py \
+    --run "$RUN" --data_path "$DATA" --blacklist "$BLACKLIST" \
+    --split "$SPLIT" --mag_key "$MAG_KEY"
+
+ALPHA_1PCT=$($PY -c "import pandas as pd, sys; d = pd.read_csv(sys.argv[1]); \
+print(d[(d.rule == 'per_threshold') & (d.convention == 'lead_time') & (d.threshold == '1%g')].alpha.iloc[0])" "$ALPHA_CSV")
+
+
+# --- 6. Dense MDN parameters ------------------------------------------------
 # Mixture parameters on a 0.2 s grid, so the waveform figure's warning times
 # agree with the other figures.
 $PY dense_preds_waveform_fig.py \
@@ -84,7 +100,7 @@ $PY dense_preds_waveform_fig.py \
     --use_flexible_models --n_events 2 --mag_key "$MAG_KEY"
 
 
-# --- 5. Metrics and five figures --------------------------------------------
+# --- 7. Metrics and figures ------------------------------------------------
 # results_summary.txt, results_all_alphas.csv, results_best.csv, plus the
 # precision-recall, lead-time, warning-timeline, per-event PDF grid and
 # waveform figures.
@@ -93,39 +109,41 @@ $PY evaluation_metrics.py \
     --data_path "$DATA" \
     --mag_key "$MAG_KEY" --split "$SPLIT" \
     --blacklist "$BLACKLIST" \
+    --alphas_from "$ALPHA_CSV" \
     --paper_figures --paper_event_id 75757 \
     --dense_preds "$EVAL/dense_preds_waveform.pkl"
 
 
-# --- 6. Prediction updates (2 figures) --------------------------------------
+# --- 8. Prediction updates (2 figures) --------------------------------------
 $PY diag_prediction_updates.py \
     --dense "$EVAL/dense_preds_waveform.pkl" --event 75757 \
     --data_path "$DATA" --blacklist "$BLACKLIST" \
+    --alpha "$ALPHA_1PCT" \
     --output "$OUT/fig_prediction_updates"
 
 $PY diag_prediction_updates.py \
     --dense "$EVAL/dense_preds_waveform.pkl" --event 75758 \
     --stations CX.PB01,CX.PB02,CX.PB07,CX.PB03 \
     --data_path "$DATA" --blacklist "$BLACKLIST" \
+    --alpha "$ALPHA_1PCT" \
     --output "$OUT/fig_prediction_updates_M7.5"
 
 
-# --- 7. Scenario maps (1 figure) --------------------------------------------
-# Needs cartopy. f1_timed uses the F1-optimal alphas under the lead-time
-# convention.
+# --- 9. Scenario maps (1 figure) --------------------------------------------
+# Needs cartopy.
 $PY paper_scenario_iquique.py \
     --config "$CONFIG" \
     --checkpoint_dir "$RUN" \
     --data_path "$DATA" \
     --output_dir "$OUT" \
     --event_ids 75757,75758,75947 \
-    --alpha_schemes f1_timed --prob_sigmas 0 --continuous_alphas "" \
+    --alpha_schemes validation --prob_sigmas 0 --continuous_alphas "" \
     --team_exact --grid 240 \
     --title "M8.2 Iquique mainshock and aftershocks" \
     --fig_name fig_iquique_sequence
 
 
-# --- 8. Training curves (1 figure) ------------------------------------------
+# --- 10. Training curves (1 figure) -----------------------------------------
 # Reading the tensorboard logs takes a couple of minutes, so the scalars are
 # cached to an .npz on the first run and reused afterwards.
 if [ -f "$RUN/training_scalars.npz" ]; then
@@ -139,5 +157,11 @@ MPLBACKEND=Agg $PY paper_training_curves.py \
     --warmup_epochs_full 3
 
 
+# --- 11. Further figures (2 figures) ---------------------------------------
+$PY paper_split_distributions.py --config "$CONFIG" --data_path "$DATA" --output_dir "$OUT"
+$PY paper_reliability.py --run "$RUN" --data_path "$DATA" --blacklist "$BLACKLIST" \
+    --split "$SPLIT" --out_dir "$OUT"
+
+
 echo
-echo "Figures written to $OUT"
+echo "Figures written to $OUT and $RUN/evaluation/alpha_validation"

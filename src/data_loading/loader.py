@@ -27,6 +27,7 @@ def load_events(
     decimate_events=None,
     station_blacklist=None,
     event_blacklist=None,
+    force_train_events=None,
 ):
     """
     PyTorch equivalent of TEAM's load_events function
@@ -87,6 +88,11 @@ def load_events(
         mask = TrainDevTestSplitter.run_method(
             event_metadata, custom_split, shuffle_train_dev, parts=parts
         )
+        if force_train_events:
+            mask = _force_into_train(
+                event_metadata, event_key, mask, force_train_events,
+                custom_split, shuffle_train_dev, parts, partial=bool(limit),
+            )
         event_metadata = event_metadata[mask]
 
     if decimate_events is not None:
@@ -168,6 +174,27 @@ def load_events(
                   f"skipped {skipped_blacklist} events with all-blacklisted stations")
 
     return event_metadata, data, metadata
+
+
+def _force_into_train(event_metadata, event_key, mask, force_ids, split_name,
+                      shuffle_train_dev, parts, partial=False):
+    force_ids = {str(x) for x in force_ids}
+    ids = event_metadata[event_key].astype(str)
+    force = ids.isin(force_ids).to_numpy()
+    missing = force_ids - set(ids[force])
+    if missing and not partial:
+        raise ValueError(f"force_train_events not in the metadata: {sorted(missing)}")
+    test = TrainDevTestSplitter.run_method(
+        event_metadata, split_name, shuffle_train_dev, parts=(False, False, True)
+    )
+    if (force & test).any():
+        raise ValueError(f"force_train_events are in the test split: {sorted(force_ids)}")
+    if parts[0] and not parts[1]:
+        mask = mask | force
+    elif parts[1] and not parts[0]:
+        mask = mask & ~force
+    print(f"Events forced into training: {sorted(force_ids - missing)}")
+    return mask
 
 
 class TrainDevTestSplitter:

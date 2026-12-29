@@ -1,0 +1,41 @@
+Decision levels chosen on validation, scored on test: experiments/chile_pga
+Validation events: 7086   Test events: 5936
+
+per_threshold: F1-optimal on validation up to 5%g; 10%g and 20%g use the 5%g alpha
+test_optimal:  F1-optimal on the test set (reference, upper bound)
+
+Lead-time scoring
+------------------------------------------------------------------------------------------------
+Threshold           Rule  alpha   Prec    Rec     F1    TP  Warn   Exc  Val F1  Val exc Lead med s
+      1%g  per_threshold   0.80  0.717  0.764  0.740   230   321   301   0.694      235      12.86
+      1%g   test_optimal   0.80  0.717  0.764  0.740   230   321   301   0.694      235      12.86
+
+      2%g  per_threshold   0.80  0.737  0.696  0.716    87   118   125   0.686       89      11.92
+      2%g   test_optimal   0.90  0.832  0.632  0.718    79    95   125   0.679       89      11.18
+
+      5%g  per_threshold   0.50  0.519  0.700  0.596    28    54    40   0.651       19      12.93
+      5%g   test_optimal   0.70  0.649  0.600  0.623    24    37    40   0.500       19      11.96
+
+     10%g  per_threshold   0.50  0.429  0.231  0.300     3     7    13     nan        7      12.52
+     10%g   test_optimal   0.20  0.333  0.462  0.387     6    18    13   0.154        7       6.15
+
+     20%g  per_threshold   0.50    nan  0.000    nan     0     0     5     nan        3        nan
+     20%g   test_optimal   0.05  0.333  0.600  0.429     3     9     5   0.500        3      15.72
+
+Full-trace classification
+------------------------------------------------------------------------------------------------
+Threshold           Rule  alpha   Prec    Rec     F1    TP  Warn   Exc  Val F1  Val exc
+      1%g  per_threshold   0.90  0.797  0.824  0.810   248   311   301   0.797      235
+      1%g   test_optimal   0.90  0.797  0.824  0.810   248   311   301   0.797      235
+
+      2%g  per_threshold   0.90  0.846  0.704  0.769    88   104   125   0.774       89
+      2%g   test_optimal   0.95  0.878  0.688  0.771    86    98   125   0.758       89
+
+      5%g  per_threshold   0.60  0.612  0.750  0.674    30    49    40   0.703       19
+      5%g   test_optimal   0.70  0.690  0.725  0.707    29    42    40   0.629       19
+
+     10%g  per_threshold   0.60  0.500  0.231  0.316     3     6    13   0.250        7
+     10%g   test_optimal   0.20  0.333  0.462  0.387     6    18    13   0.286        7
+
+     20%g  per_threshold   0.60    nan  0.000    nan     0     0     5     nan        3
+     20%g   test_optimal   0.05  0.333  0.600  0.429     3     9     5   0.500        3

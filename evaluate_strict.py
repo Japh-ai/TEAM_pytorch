@@ -762,11 +762,12 @@ def main():
     event_metadata, data, metadata = loader.load_events(
         data_path,
         parts=(False, not test_set, test_set),
-        shuffle_train_dev=False,
+        shuffle_train_dev=generator_params.get("shuffle_train_dev", False),
         custom_split=custom_split,
         limit=None,  # Don't use training limit for evaluation
         station_blacklist=generator_params.get("station_blacklist", None),
         event_blacklist=generator_params.get("event_blacklist", None),
+        force_train_events=generator_params.get("force_train_events", None),
     )
 
     if args.additional_data:

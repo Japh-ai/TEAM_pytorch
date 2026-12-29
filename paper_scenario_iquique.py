@@ -665,11 +665,15 @@ def main():
     ap.add_argument("--validate", action="store_true",
                     help="""Run a coord-range + station-prediction sanity check
                          against predictions.pkl and exit.""")
-    ap.add_argument("--alpha_schemes", default="f1",
-                    help="""Comma-separated list from {f1, teamlike}. 'f1'
-                         (default): our F1-optimal alphas [Table 1A].
-                         'teamlike': TEAM-Fukushima decreasing alphas [0.6,
-                         0.6, 0.5, 0.4, 0.3].""")
+    ap.add_argument("--alpha_schemes", default="validation",
+                    help="""Comma-separated list from {validation,
+                         test_optimal, teamlike}. 'validation' (default): the
+                         lead-time alphas chosen on the validation set by
+                         alpha_validation.py [0.8, 0.8, 0.5, 0.5, 0.5].
+                         'test_optimal': F1-optimal on the test set, for
+                         reference [0.8, 0.9, 0.7, 0.2, 0.05]. 'teamlike':
+                         TEAM-Fukushima decreasing alphas [0.6, 0.6, 0.5,
+                         0.4, 0.3].""")
     ap.add_argument("--team_exact", action="store_true",
                     help="""Render with TEAM-exact visualization style (ocean
                          50m zorder=100, plain kx epicenter no path effects,
@@ -751,9 +755,9 @@ def main():
     thresholds_g = [0.01, 0.02, 0.05, 0.1, 0.2]
     thresholds_log = np.log10(np.array(thresholds_g) * 9.81)
     alpha_table = {
-        "f1":       [0.90, 0.80, 0.80, 0.90, 0.80],  # F1-optimal, PRE-REBUILD run
-        "f1_timed": [0.90, 0.90, 0.60, 0.30, 0.05],
-        "teamlike": [0.60, 0.60, 0.50, 0.40, 0.30],  # TEAM Fukushima alphas
+        "validation":   [0.80, 0.80, 0.50, 0.50, 0.50],
+        "test_optimal": [0.80, 0.90, 0.70, 0.20, 0.05],
+        "teamlike":     [0.60, 0.60, 0.50, 0.40, 0.30],  # TEAM Fukushima alphas
     }
     schemes = [s.strip() for s in args.alpha_schemes.split(",")]
     bad = [s for s in schemes if s not in alpha_table]
@@ -957,7 +961,7 @@ def main():
                     for r in base_rows]
             if args.fig_name:
                 sig_tag = f"_sig{psig:g}" if psig else ""
-                sc_tag = f"_{scheme}" if scheme != "f1" else ""
+                sc_tag = f"_{scheme}" if scheme != "validation" else ""
                 stem = f"{args.fig_name}{sc_tag}{sig_tag}"
             else:
                 sig_tag = f"_sig{psig:g}" if psig else ""

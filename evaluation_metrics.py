@@ -88,6 +88,24 @@ def compute_prec_recall(pred_times_full, true_times, level, alpha_idx,
     return p, r, f1
 
 
+def alphas_from_csv(path, alpha, pga_labels, rule="per_threshold"):
+    df = pd.read_csv(path)
+    df = df[df["rule"] == rule]
+    grid = np.asarray(alpha, dtype=float)
+    out = []
+    for conv in ("lead_time", "full_trace"):
+        chosen = df[df["convention"] == conv].set_index("threshold")["alpha"]
+        idx = []
+        for lbl in pga_labels:
+            hit = np.flatnonzero(np.isclose(grid, chosen[lbl]))
+            if len(hit) != 1:
+                raise ValueError(f"{path}: {conv} alpha {chosen[lbl]} at {lbl} "
+                                 f"is not on the alpha grid {list(grid)}")
+            idx.append(int(hit[0]))
+        out.append(idx)
+    return out[0], out[1]
+
+
 def pr_auc(prec, rec):
     """Area under the precision-recall curve for one threshold, by trapezoid.
 
@@ -391,7 +409,8 @@ def plot_station_probability_distributions(raw_preds, times, wt_info, event_meta
 def write_summary(pred_times_full, true_times, dists, mag, pga_labels, alpha,
                   wt_info, event_metadata, output_dir, label, best_alphas,
                   raw_preds=None, lead_times=None, thresholds=None, data_path=None,
-                  mag_key='Magnitude', blacklist=None):
+                  mag_key='Magnitude', blacklist=None, cls_alphas=None,
+                  alphas_from=None):
     """Write a comprehensive results_summary.txt with tables and event examples."""
     em_reset = event_metadata.reset_index(drop=True)
     lines = []
@@ -425,11 +444,18 @@ def write_summary(pred_times_full, true_times, dists, mag, pga_labels, alpha,
             print(f"WARN: could not load full-trace pga ({e}); "
                   f"skipping classification table")
 
-    w("1. OVERALL METRICS (at F1-optimal alpha per threshold)")
-    w("-" * 70)
-    w("")
-    w("  Two views over the same thresholds, each at its own F1-optimal alpha.")
-    w("")
+    if alphas_from:
+        w("1. OVERALL METRICS (at the alpha chosen on the validation set)")
+        w("-" * 70)
+        w("")
+        w(f"  Alpha per threshold and view from {alphas_from}.")
+        w("")
+    else:
+        w("1. OVERALL METRICS (at F1-optimal alpha per threshold)")
+        w("-" * 70)
+        w("")
+        w("  Two views over the same thresholds, each at its own F1-optimal alpha.")
+        w("")
 
     w("  1A. LEAD-TIME SCORING")
     w("  " + "-" * 66)
@@ -488,7 +514,7 @@ def write_summary(pred_times_full, true_times, dists, mag, pga_labels, alpha,
                   f"     n/a  {int(pga_exceeded[:, level].sum()):>8}"
                   f"  {pga_exceeded.shape[0]:>8}")
                 continue
-            ai = int(np.nanargmax(f1s_cls))
+            ai = cls_alphas[level] if cls_alphas is not None else int(np.nanargmax(f1s_cls))
             p_b, r_b, f1_b = prec_cls[ai], rec_cls[ai], f1s_cls[ai]
 
             auc = pr_auc(prec_cls, rec_cls)
@@ -863,6 +889,13 @@ def main():
                              align row-for-row with predictions.pkl. Should
                              match what evaluate_strict.py used (e.g.
                              configs/blacklist_chile.txt).""")
+    parser.add_argument('--alphas_from', type=str, default=None,
+                        help="""alpha_validation.csv from alpha_validation.py.
+                             Score and plot at the alpha chosen on the
+                             validation set (rule per_threshold) instead of
+                             the F1-optimal alpha on this set: the lead-time
+                             alpha for tables and figures, the full-trace
+                             alpha for the full-trace table (1B).""")
     parser.add_argument('--paper_figures', action='store_true',
                         help="""Also generate the publication figures into a
                              paper/ subfolder (see paper_figures.py).""")
@@ -982,6 +1015,13 @@ def main():
         )
         return
 
+    cls_alphas = None
+    if args.alphas_from:
+        best_alphas, cls_alphas = alphas_from_csv(args.alphas_from, alpha, pga_labels)
+        print(f'  Alphas from {args.alphas_from}:')
+        print(f'    lead-time  {[float(alpha[i]) for i in best_alphas]}')
+        print(f'    full-trace {[float(alpha[i]) for i in cls_alphas]}')
+
     sns.set(font_scale=1.3)
     sns.set_style('ticks')
 
@@ -994,7 +1034,8 @@ def main():
                   wt_info, em_test, output_dir, args.label, best_alphas,
                   raw_preds=raw_preds, lead_times=lead_times, thresholds=thresholds,
                   data_path=args.data_path, mag_key=args.mag_key,
-                  blacklist=args.blacklist)
+                  blacklist=args.blacklist, cls_alphas=cls_alphas,
+                  alphas_from=args.alphas_from)
 
     print(f'\nAll outputs saved to: {output_dir}/')
 
@@ -1038,6 +1079,7 @@ def main():
             forced_event_idx=forced_event_idx,
             blacklist=args.blacklist,
             dense_preds=args.dense_preds,
+            cls_alphas=cls_alphas,
         )
 
 

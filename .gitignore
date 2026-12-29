@@ -31,13 +31,12 @@ weights*/
 !/experiments/chile_pga/losses.txt
 !/experiments/chile_pga/hist.pkl
 !/experiments/chile_pga/training_scalars.npz
-!/experiments/chile_pga/event-54.pth
+!/experiments/chile_pga/event-72.pth
 !/experiments/chile_pga/evaluation/
 /experiments/chile_pga/evaluation/*
 !/experiments/chile_pga/evaluation/test/
 /experiments/chile_pga/evaluation/test/*
 !/experiments/chile_pga/evaluation/test/metrics/
+!/experiments/chile_pga/evaluation/alpha_validation/
 
-# Local cluster scripts, not part of the release
-job_cluster.sh
-internal/
+paper_architecture*.py
